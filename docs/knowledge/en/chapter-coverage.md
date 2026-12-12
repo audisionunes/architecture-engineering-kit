@@ -11,7 +11,7 @@ Richards and Ford, *Fundamentals of Software Architecture*, second edition, O’
 | 3. Modularity — Measuring Modularity | coupling and cohesion | #36, #18 | Assess, Transform | partial | synthetic package graph fixtures |
 | 4. Architectural Characteristics Defined — Architectural Characteristics and System Design | define quality goals | #41 | Design, Assess | planned | requirements scenarios |
 | 5. Identifying Architectural Characteristics — Extracting Architectural Characteristics from Domain Concerns | prioritize quality goals | #41 | Design | planned | requirements scenarios |
-| 6. Measuring and Governing Architecture Characteristics — Governance and Fitness Functions | enforce measurable constraints | #39, #16 | Assess, Govern | planned | pass/fail policy fixtures |
+| 6. Measuring and Governing Architecture Characteristics — Governance and Fitness Functions | enforce measurable constraints | #39, #16 | Assess, Govern | implemented synthetic fitness and gates | [Go producer and Java reference checks](../../../harnesses/architecture-fitness/README.md) |
 | 7. The Scope of Architectural Characteristics — Architectural Quanta and Granularity | identify deployment and coupling boundaries | #20, #41 | Design, Assess | gap | synthetic topology cases |
 | 8. Component-Based Thinking — Creating a Logical Architecture | assign responsibilities | #41 | Design, Transform | planned | synthetic component cases |
 | 9. Foundations — Architecture Partitioning | compare partitioning and communication | #41 | Design | planned | style comparison cases |

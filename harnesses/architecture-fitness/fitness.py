@@ -14,6 +14,7 @@ policy_engine = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(policy_engine)
 MAX_ITEMS = 10000
 SHA = re.compile(r"^[0-9a-f]{64}$")
+GRAPH_SCOPE = "go-production-java-all-lexical-v1"
 
 
 def canonical(value):
@@ -35,8 +36,8 @@ def string(value, label):
     return value
 
 
-def version(value, label):
-    if type(value) is not int or value != 1:
+def version(value, label, expected=1):
+    if type(value) is not int or value != expected:
         raise ValueError("unsupported " + label + " schema")
 
 
@@ -59,7 +60,7 @@ def validate_snapshot(snapshot):
     if not isinstance(result, dict) or not isinstance(metrics, dict):
         raise ValueError("missing upstream evidence")
     version(result.get("schema_version"), "policy result")
-    version(metrics.get("schema_version"), "metrics")
+    version(metrics.get("schema_version"), "metrics", 2)
     if result.get("decision") not in ("pass", "violation", "incomplete"):
         raise ValueError("invalid policy decision")
     policy_engine.iso_date(result.get("evaluation_date"))
@@ -70,8 +71,9 @@ def validate_snapshot(snapshot):
             or not isinstance(prov.get("graph_sha256"), str)
             or not SHA.fullmatch(prov["graph_sha256"])
             or prov["graph_sha256"] != mprov.get("graph_sha256")
-            or type(prov.get("graph_schema_version")) is not int or prov["graph_schema_version"] != 1
-            or type(mprov.get("graph_schema_version")) is not int or mprov["graph_schema_version"] != 1
+            or type(prov.get("graph_schema_version")) is not int or prov["graph_schema_version"] != 2
+            or type(mprov.get("graph_schema_version")) is not int or mprov["graph_schema_version"] != 2
+            or mprov.get("scope") != GRAPH_SCOPE
             or mprov.get("snapshot") != snapshot["snapshot"]
             or metrics.get("measurement") != "observed_internal_package_imports"):
         raise ValueError("inconsistent upstream provenance or measurement")
@@ -143,6 +145,9 @@ def validate_snapshot(snapshot):
     packages = metrics.get("packages")
     if type(mprov.get("unresolved_import_count")) is not int or mprov["unresolved_import_count"] < 0:
         raise ValueError("invalid unresolved import count")
+    if (type(mprov.get("uncertain_import_count")) is not int
+            or not 0 <= mprov["uncertain_import_count"] <= mprov["unresolved_import_count"]):
+        raise ValueError("invalid uncertain import count")
     if not isinstance(snapshot["java"], dict):
         raise ValueError("invalid Java evidence")
     if not isinstance(packages, list) or len(packages) > MAX_ITEMS:
@@ -197,6 +202,35 @@ def validate_config(config):
         string(check, "Java check")
 
 
+def java_status(snapshot, check):
+    value = snapshot["java"].get(check)
+    if (not isinstance(value, dict) or set(value) != {"status", "snapshot", "scope", "sha256"}
+            or value.get("snapshot") != snapshot["snapshot"] or value.get("scope") != snapshot["scope"]
+            or not isinstance(value.get("sha256"), str) or not SHA.fullmatch(value["sha256"])
+            or value.get("status") not in ("pass", "violation", "incomplete")):
+        return "incomplete", value
+    return value["status"], value
+
+
+def capture_baseline(snapshot, config):
+    validate_config(config)
+    _, values = validate_snapshot(snapshot)
+    if config["scope"] != snapshot["scope"]:
+        raise ValueError("incompatible scope")
+    if snapshot["policy_result"]["decision"] == "incomplete":
+        raise ValueError("cannot capture an incomplete baseline")
+    if config["metrics"] and snapshot["metrics"]["provenance"]["uncertain_import_count"]:
+        raise ValueError("cannot capture baseline with uncertain metric evidence")
+    for item in config["metrics"]:
+        if values.get(item["package"], {}).get(item["metric"]) is None:
+            raise ValueError("cannot capture baseline with unavailable required metric")
+    for check in config["java_checks"]:
+        if java_status(snapshot, check)[0] != "pass":
+            raise ValueError("cannot capture baseline without passing required Java evidence")
+    return {"schema_version": 1, "snapshot": snapshot, "snapshot_sha256": digest(snapshot),
+            "ratchets_sha256": digest({k: v for k, v in config.items() if k != "exceptions"})}
+
+
 def compare(baseline, current, config, as_of):
     exact(baseline, ("schema_version", "snapshot", "snapshot_sha256", "ratchets_sha256"), "baseline")
     version(baseline["schema_version"], "baseline")
@@ -220,9 +254,9 @@ def compare(baseline, current, config, as_of):
     incomplete = old["policy_result"]["decision"] == "incomplete" or current["policy_result"]["decision"] == "incomplete"
     incomplete = incomplete or any(r["status"] == "incomplete" for s in (old, current) for r in s["policy_result"]["rules"])
     reasons = ["policy evidence incomplete"] if incomplete else []
-    if config["metrics"] and any(s["metrics"]["provenance"]["unresolved_import_count"] for s in (old, current)):
+    if config["metrics"] and any(s["metrics"]["provenance"]["uncertain_import_count"] for s in (old, current)):
         incomplete = True
-        reasons.append("metric graph contains unresolved imports")
+        reasons.append("metric graph contains uncertain imports")
     changes = []
     exceptions = {identity(e["identity"]): e for e in config["exceptions"]}
     used = set()
@@ -232,13 +266,14 @@ def compare(baseline, current, config, as_of):
         count_old = len(prior["evidence"]) if prior else 0
         count_new = len(present["evidence"]) if present else 0
         category = ("new" if not prior else "resolved" if not present else
-                    "worsened" if count_new > count_old else "tolerated")
+                    "worsened" if count_new > count_old else
+                    "authorization_lost" if prior["suppressed"] and not present["suppressed"] else "tolerated")
         exception = exceptions.get(key)
-        applied = bool(category in ("new", "worsened") and exception
+        applied = bool(category in ("new", "worsened", "authorization_lost") and exception
                        and exception["expires"] >= as_of and count_new <= exception["max_evidence_files"])
         if applied:
             used.add(key)
-        if category in ("new", "worsened") and not applied:
+        if category in ("new", "worsened", "authorization_lost") and not applied:
             violation = True
         changes.append({"identity": dict(zip(("rule_id", "source", "target"), key)), "status": category,
                         "baseline_evidence": prior["evidence"] if prior else [],
@@ -262,15 +297,7 @@ def compare(baseline, current, config, as_of):
     java_out = []
     for check in sorted(config["java_checks"]):
         for snap, label in ((old, "baseline"), (current, "current")):
-            evidence = snap["java"]
-            value = evidence.get(check) if isinstance(evidence, dict) else None
-            if (not isinstance(value, dict) or set(value) != {"status", "snapshot", "scope", "sha256"}
-                    or value.get("snapshot") != snap["snapshot"] or value.get("scope") != snap["scope"]
-                    or not isinstance(value.get("sha256"), str) or not SHA.fullmatch(value["sha256"])
-                    or value.get("status") not in ("pass", "violation", "incomplete")):
-                status = "incomplete"
-            else:
-                status = value["status"]
+            status, value = java_status(snap, check)
             incomplete |= status == "incomplete"
             if status == "incomplete":
                 reasons.append("Java evidence unavailable: " + label + " " + check)
@@ -278,7 +305,8 @@ def compare(baseline, current, config, as_of):
             java_out.append({"check": check, "snapshot": label, "status": status, "evidence": value})
     decisions = []
     for key, exc in sorted(exceptions.items()):
-        changed = key in after and (key not in before or len(after[key]["evidence"]) > len(before[key]["evidence"]))
+        changed = key in after and (key not in before or len(after[key]["evidence"]) > len(before[key]["evidence"])
+                                    or (before[key]["suppressed"] and not after[key]["suppressed"]))
         status = ("expired" if exc["expires"] < as_of else "applied" if key in used else
                   "insufficient_coverage" if changed else "unmatched")
         decisions.append({**exc, "status": status})
@@ -325,14 +353,7 @@ def main():
         if args.command == "baseline":
             snapshot = read(args.snapshot)
             config = read(args.config)
-            validate_config(config)
-            validate_snapshot(snapshot)
-            if config["scope"] != snapshot["scope"]:
-                raise ValueError("incompatible scope")
-            if snapshot["policy_result"]["decision"] == "incomplete":
-                raise ValueError("cannot capture an incomplete baseline")
-            output = {"schema_version": 1, "snapshot": snapshot, "snapshot_sha256": digest(snapshot),
-                      "ratchets_sha256": digest({k: v for k, v in config.items() if k != "exceptions"})}
+            output = capture_baseline(snapshot, config)
             code = 0
         else:
             output = compare(read(args.baseline), read(args.current), read(args.config), args.date)

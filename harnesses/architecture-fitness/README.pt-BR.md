@@ -25,7 +25,11 @@ Cada snapshot é um objeto JSON com exatamente estes campos:
 | `java` | Objeto de evidências independentes dos checks Java; use `{}` se não forem exigidos. |
 
 Os produtores devem referenciar o mesmo hash canônico e schema do grafo, e o
-resultado da política deve corresponder ao hash de sua entrada. Versões,
+resultado da política deve corresponder ao hash de sua entrada. O harness exige
+grafo e métricas schema 2 com escopo do produtor
+`go-production-java-all-lexical-v1`; schema 1 é incompatível e baselines
+antigos devem ser capturados novamente após revisão. O `scope` escolhido pelo
+projeto no snapshot é um identificador separado. Versões,
 convenção de medição, escopo e semântica das regras devem ser compatíveis.
 Hashes identificam dados, não autenticidade. Identificadores de versão, escopo
 e revisão são declarações que exigem verificação independente. Verifique os
@@ -49,8 +53,12 @@ Exemplo de configuração própria:
 
 Métricas aceitas: `ca`, `ce`, `instability`, `abstractness` e
 `distance`; direções: `non_increasing` e `non_decreasing`. Métricas
-selecionadas nulas, ausentes ou indisponíveis e imports não resolvidos produzem
-resultado incompleto, nunca zero. O produtor atual não calcula abstractness ou
+selecionadas nulas, ausentes ou indisponíveis e `uncertain_import_count`
+maior que zero produzem resultado incompleto, nunca zero. Imports conhecidos
+do inventário padrão ou externos declarados permanecem no total não resolvido,
+mas não tornam, por si, as métricas incompletas. A classificação não comprova
+disponibilidade do pacote. A regra de política continua bloqueando imports não
+resolvidos potencialmente proibidos. O produtor atual não calcula abstractness ou
 distance. Pacotes novos e removidos são informados; um pacote selecionado
 ausente em qualquer revisão torna a comparação incompleta. Ratchets são
 decisões do projeto, não limites universais de qualidade.
@@ -82,8 +90,10 @@ Consulte os comandos e contratos do [mecanismo de políticas](../architecture-po
 e [produtor de métricas](../../plugins/architecture-metrics/README.pt-BR.md).
 A captura do baseline é explícita: verifique o sucesso, grave fora do alvo e
 revise e proteja o resultado como baseline.json antes da avaliação. Nunca
-sobrescreva um baseline existente com captura não revisada. A avaliação nunca
-o altera. A configuração,
+sobrescreva um baseline existente com captura não revisada. A captura rejeita
+resultado de política incompleto, evidência incerta para métricas selecionadas,
+métricas obrigatórias ausentes ou nulas e evidência Java obrigatória ausente,
+inválida ou sem aprovação. A avaliação nunca o altera. A configuração,
 exceto exceções, fica vinculada ao baseline; mudar escopo, ratchets ou checks
 Java exige revisão e nova captura. Mudanças nas regras de política ou versões
 das ferramentas são rejeitadas. Exceções de política e ratchet devem seguir
@@ -95,17 +105,25 @@ data escolhida pelo contribuidor. Datas fixas são apenas para testes sintético
 
 A identidade exata de um achado combina `rule_id`, pacote de origem e
 destino. Contagem igual ou menor de arquivos de evidência é dívida legada
-tolerada; um achado ausente está resolvido. Uma aresta nova ou aumento da
+tolerada quando o achado no baseline não estava suprimido ou sua exceção
+upstream continua ativa; um achado ausente está resolvido. Uma aresta nova ou aumento da
 contagem de arquivos distintos na mesma aresta é violação. Essa contagem
 observável não representa severidade semântica: alteração do conteúdo ou
 substituição de arquivo sem aumento da contagem não é tratada como piora.
 Evidências e detalhes de supressão upstream permanecem no relatório.
 
-Para cobrir aresta nova ou agravada, uma exceção separada de ratchet exige
+Se um achado do baseline estava suprimido por exceção upstream temporária e
+deixa de estar suprimido, ele recebe `authorization_lost` e bloqueia mesmo
+com evidência igual ou menor. Expiração ou revogação não transforma a dispensa
+temporária em autorização permanente do baseline.
+
+Para cobrir aresta nova, agravada ou autorização perdida, uma exceção separada
+de ratchet aprovada exige
 `id`, `identity` (`rule_id`, `source`, `target`),
 `max_evidence_files`, `expires` (YYYY-MM-DD inclusivo), `owner`,
 `approval` e `rationale`. O limite deve cobrir a contagem atual. Exceções
-da política upstream, por si só, não autorizam dívida nova ou agravada. O
+da política upstream, por si só, não autorizam dívida nova ou agravada nem
+substituem autorização separada quando a dispensa do baseline é perdida. O
 relatório preserva ambas as listas e decisões, inclusive expiradas e cobertura
 insuficiente. O rótulo de aprovação não comprova que ela ocorreu; a plataforma
 deve verificá-la independentemente. Evidência incompleta tem precedência.

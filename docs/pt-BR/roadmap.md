@@ -57,3 +57,5 @@ P2 inclui estilos avançados, padrões distribuídos, quanta, topologias de dado
 Esta priorização é uma estratégia do AEK. Utiliza os capítulos 3–6 e 8 da segunda edição para modularidade, características, medição e componentes, e os capítulos 2, 19, 21 e 27 para pensamento, escolha de estilo, decisões e contrapartidas. A ordem de prioridade e afirmações quantitativas não são atribuídas aos autores. As avaliações existentes usam casos sintéticos. Eficácia de modelos e produtividade continuam sem medição até que experimentos sejam registrados.
 
 A [base de conhecimento](../knowledge/pt-BR/chapter-coverage.md) relaciona conceitos a capacidades e avaliações planejadas. Consulte as [lacunas](../knowledge/pt-BR/gaps.md) e as [perguntas sobre estilos](../knowledge/pt-BR/styles.md).
+
+Architecture Metrics fornece contagens iniciais de acoplamento observado e instabilidade por pacote a partir do analisador de dependências. Métricas de tipos e componentes permanecem indisponíveis. Consulte o [guia de métricas](../../plugins/architecture-metrics/README.pt-BR.md).

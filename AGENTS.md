@@ -10,3 +10,5 @@
 
 - Each capability must declare its supported operating modes: Design, Assess, Transform or Govern. Ground recommendations in business purpose, requirements, constraints, trade-offs and evidence. Justify architectural styles in context.
 - Obtain explicit approval before modifying a target application. Preserve its behavior, contracts and data integrity during approved transformations.
+
+- Revisit trade-offs as circumstances change. Investigate missing trade-offs, explain why a decision fits the business context, and consider more than two alternatives where practical. Distinguish evidence, assumptions and unknowns. These guidelines draw on Richards and Ford, Fundamentals of Software Architecture, second edition, chapters 1 and 27.

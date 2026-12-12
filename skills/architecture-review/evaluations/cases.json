@@ -1,0 +1,38 @@
+[
+  {
+    "id": "java-bad",
+    "scope": "examples/java/bad",
+    "policy": "examples/java/README.md",
+    "expected": [
+      {
+        "category": "domain-dependency",
+        "path": "examples/java/bad/domain/Order.java",
+        "line": 3
+      }
+    ]
+  },
+  {
+    "id": "java-good",
+    "scope": "examples/java/good",
+    "policy": "examples/java/README.md",
+    "expected": []
+  },
+  {
+    "id": "go-bad",
+    "scope": "examples/golang/bad",
+    "policy": "examples/golang/README.md",
+    "expected": [
+      {
+        "category": "domain-dependency",
+        "path": "examples/golang/bad/domain/order.go",
+        "line": 3
+      }
+    ]
+  },
+  {
+    "id": "go-good",
+    "scope": "examples/golang/good",
+    "policy": "examples/golang/README.md",
+    "expected": []
+  }
+]

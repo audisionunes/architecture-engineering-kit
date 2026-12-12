@@ -1,6 +1,10 @@
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
+import analyzer
 from analyzer import analyze, cycles
 
 
@@ -102,6 +106,63 @@ class AnalyzerTest(unittest.TestCase):
             except OSError:
                 self.skipTest("symlink creation unavailable")
             self.assertEqual(analyze(root)["nodes"], [])
+
+    def test_literals_do_not_create_packages_or_imports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            files = {
+                "go.mod": "module example.org/test\n",
+                "a/a.go": 'package a\nconst s = `\nimport "example.org/test/b"\n`\n',
+                "b/b.go": 'package b\nconst s = "import \\"example.org/test/a\\""\n',
+                "java/A.java": 'package one;\nclass A { String s = "import two.B;"; char c = \'x\';\nString t = """\npackage fake;\nimport two.B;\n"""; }\n',
+                "java/B.java": "package two;\nclass B {}\n",
+            }
+            for name, content in files.items():
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content, encoding="utf-8")
+            result = analyze(root)
+            self.assertEqual(result["edges"], [])
+            self.assertNotIn("java:fake", result["nodes"])
+            (root / "java/A.java").write_text('class A { String s = "package fake;"; }', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "package"):
+                analyze(root)
+
+    def test_real_go_import_survives_raw_string_example(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "go.mod").write_text("module example.org/test\n", encoding="utf-8")
+            for folder in ("a", "b"):
+                (root / folder).mkdir()
+            (root / "a/a.go").write_text(
+                'package a\nimport "example.org/test/b"\n'
+                'const sample = `\nimport (\n "example.org/test/ghost"\n)\n`\n',
+                encoding="utf-8",
+            )
+            (root / "b/b.go").write_text("package b\n", encoding="utf-8")
+            result = analyze(root)
+            self.assertEqual([(e["source"], e["target"]) for e in result["edges"]],
+                             [("go:example.org/test/a", "go:example.org/test/b")])
+            self.assertEqual(result["unresolved_imports"], [])
+
+    def test_discovery_limits_fail_without_partial_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for i in range(4):
+                (root / f"unrelated{i}.txt").write_text("x", encoding="utf-8")
+            for i in range(3):
+                (root / f"dir{i}").mkdir()
+            for setting, limit, message in (
+                ("MAX_ENTRIES", 3, "filesystem entry limit"),
+                ("MAX_DIRECTORIES", 2, "directory limit"),
+            ):
+                stdout, stderr = StringIO(), StringIO()
+                with patch.object(analyzer, setting, limit), patch("sys.argv", ["analyzer", str(root)]):
+                    with redirect_stdout(stdout), redirect_stderr(stderr):
+                        result = analyzer.main()
+                self.assertEqual(result, 2)
+                self.assertEqual(stdout.getvalue(), "")
+                self.assertIn(message, stderr.getvalue())
 
 
 if __name__ == "__main__":

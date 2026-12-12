@@ -41,3 +41,5 @@ Os títulos das seções acima foram localizados no texto extraído dos respecti
 A análise de modularidade (#36) aplica o capítulo 3 como guia de revisão. Seu avaliador sintético verifica rótulos dos cenários, sem medir eficácia de modelos.
 
 A análise de problemas de design (#37) usa conceitos de modularidade do capítulo 3. Sua taxonomia e avaliação são heurísticas do AEK; a eficácia de modelos não foi medida.
+
+A refatoração arquitetural (#38) aplica conceitos de modularidade, componentes e fitness a planos propostos. O fluxo de aprovação e rollback é escolha do AEK, sem eficácia de modelo medida.

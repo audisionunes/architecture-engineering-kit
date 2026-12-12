@@ -33,3 +33,5 @@ jobs:
         run: python3 -m unittest discover -s skills/modularity-analysis -p 'test_*.py'
       - name: Verify design smell scenarios and scorer
         run: python3 skills/design-smell-analysis/evaluations/evaluate.py --self-test
+      - name: Verify architectural refactoring scenarios and scorer
+        run: python3 skills/architectural-refactoring/evaluations/evaluate.py --self-test

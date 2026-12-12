@@ -55,3 +55,5 @@ Use **(impacto × frequência × confiança) / esforço** como apoio à decisão
 P2 inclui estilos avançados, padrões distribuídos, quanta, topologias de dados, nuvem e análise avançada de riscos. Antecipe um item quando um caso concreto ou dependência exigir. P3 inclui liderança, negociação, topologia avançada de equipes e desenvolvimento de carreira, adiados até atenderem uma necessidade imediata. As skills existentes de risco e fronteiras continuam disponíveis.
 
 Esta priorização é uma estratégia do AEK. Utiliza os capítulos 3–6 e 8 da segunda edição para modularidade, características, medição e componentes, e os capítulos 2, 19, 21 e 27 para pensamento, escolha de estilo, decisões e contrapartidas. A ordem de prioridade e afirmações quantitativas não são atribuídas aos autores. As avaliações existentes usam casos sintéticos. Eficácia de modelos e produtividade continuam sem medição até que experimentos sejam registrados.
+
+A [base de conhecimento](../knowledge/pt-BR/chapter-coverage.md) relaciona conceitos a capacidades e avaliações planejadas. Consulte as [lacunas](../knowledge/pt-BR/gaps.md) e as [perguntas sobre estilos](../knowledge/pt-BR/styles.md).

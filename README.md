@@ -12,7 +12,7 @@ An open-source, AI-native architecture engineering toolkit for Java and Go.
 | Plugins | Tools for inspecting dependencies, decisions and topology |
 | Harnesses | Deterministic architecture checks and reproducible agent evaluations |
 
-Start with the [roadmap](ROADMAP.md) and [contribution guide](CONTRIBUTING.md). Report vulnerabilities privately according to [SECURITY.md](SECURITY.md).
+Start with the [roadmap](ROADMAP.md) and [contribution guide](CONTRIBUTING.md). See the [Java and Go architecture principles](docs/en/architecture-principles.md). Report vulnerabilities privately according to [SECURITY.md](SECURITY.md).
 
 English is canonical; user-facing documentation must have a Brazilian Portuguese counterpart. The toolkit is designed for local-first use, without mandatory paid services. No proprietary code or data is accepted.
 

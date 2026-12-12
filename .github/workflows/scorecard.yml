@@ -1,0 +1,28 @@
+name: OpenSSF Scorecard
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 5 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scorecard:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install scorecard
+        run: |
+          archive="$RUNNER_TEMP/scorecard.tar.gz"
+          curl --fail --silent --show-error --location 'https://github.com/ossf/scorecard/releases/download/v5.7.0/scorecard_5.7.0_linux_amd64.tar.gz' --output "$archive"
+          echo "3b08ec0a8681806c3e744ec9210742a502c7d66f06f25523b70f7128738235d3  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" scorecard
+      - name: Assess repository
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
+          TARGET_REPOSITORY: ${{ github.repository }}
+        run: '"$RUNNER_TEMP/scorecard" --repo="https://github.com/$TARGET_REPOSITORY" --show-details'

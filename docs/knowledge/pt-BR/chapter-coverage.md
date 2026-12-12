@@ -37,3 +37,5 @@ Mark Richards e Neal Ford, *Fundamentals of Software Architecture*, segunda edi�
 P0 concentra-se nos capítulos 3–6 e 8. Os capítulos 2, 19, 21 e 27 apoiam decisões ao longo do ciclo. Essa prioridade é estratégia do AEK e não uma conclusão quantitativa dos autores. Prontidão de agentes, produtividade e ROI são extensões do AEK que exigem evidência independente. O código estático não comprova comportamento em execução nem efetividade de equipes.
 
 Os títulos das seções acima foram localizados no texto extraído dos respectivos capítulos. A extração pode omitir ou distorcer caracteres, e essa verificação não substitui uma leitura completa. Consulte as [propostas para o backlog](backlog-proposals.md).
+
+A análise de modularidade (#36) aplica o capítulo 3 como guia de revisão. Seu avaliador sintético verifica rótulos dos cenários, sem medir eficácia de modelos.

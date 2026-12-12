@@ -59,3 +59,5 @@ This prioritization is AEK product strategy. It draws on the second edition's ch
 The [knowledge foundation](docs/knowledge/en/chapter-coverage.md) maps book concepts to capabilities and planned evaluation. See the [implementation gaps](docs/knowledge/en/gaps.md) and [style prompts](docs/knowledge/en/styles.md).
 
 Architecture Metrics provides initial observed package coupling counts and instability from the Dependency Analyzer. Type-based and component metrics remain unavailable. See the [metrics guide](plugins/architecture-metrics/README.md).
+
+Modularity Analysis provides an evidence-based review skill for existing and proposed structures. See [usage and limits](skills/modularity-analysis/README.md).

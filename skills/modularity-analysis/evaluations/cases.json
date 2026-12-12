@@ -1,0 +1,132 @@
+[
+  {
+    "id": "java-cohesive",
+    "scenario": "examples/java-cohesive.md",
+    "action": "keep",
+    "provenance": "verified",
+    "runtime": "unavailable",
+    "evidence": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "connascence": "unknown"
+  },
+  {
+    "id": "go-cycle",
+    "scenario": "examples/go-cycle.md",
+    "action": "incremental",
+    "provenance": "verified",
+    "runtime": "unavailable",
+    "evidence": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "connascence": "unknown"
+  },
+  {
+    "id": "java-mixed",
+    "scenario": "examples/java-mixed.md",
+    "action": "incremental",
+    "provenance": "verified",
+    "runtime": "unavailable",
+    "evidence": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "connascence": "unknown"
+  },
+  {
+    "id": "go-fragmentation",
+    "scenario": "examples/go-fragmentation.md",
+    "action": "incremental",
+    "provenance": "verified",
+    "runtime": "unavailable",
+    "evidence": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "connascence": "unknown"
+  },
+  {
+    "id": "java-mismatch",
+    "scenario": "examples/java-mismatch.md",
+    "action": "defer",
+    "provenance": "mismatch",
+    "runtime": "unavailable",
+    "evidence": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "connascence": "unknown"
+  },
+  {
+    "id": "go-static",
+    "scenario": "examples/go-static.md",
+    "action": "keep",
+    "provenance": "verified",
+    "runtime": "unavailable",
+    "evidence": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "connascence": "static"
+  },
+  {
+    "id": "java-dynamic",
+    "scenario": "examples/java-dynamic.md",
+    "action": "incremental",
+    "provenance": "verified",
+    "runtime": "available",
+    "evidence": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "connascence": "dynamic"
+  },
+  {
+    "id": "go-justified",
+    "scenario": "examples/go-justified.md",
+    "action": "keep",
+    "provenance": "verified",
+    "runtime": "unavailable",
+    "evidence": [
+      "H1",
+      "H2",
+      "H3"
+    ],
+    "connascence": "unknown"
+  },
+  {
+    "id": "java-greenfield",
+    "scenario": "examples/java-greenfield.md",
+    "action": "keep",
+    "provenance": "unverified",
+    "runtime": "unavailable",
+    "evidence": [
+      "I1",
+      "I2",
+      "I3"
+    ],
+    "connascence": "unknown"
+  },
+  {
+    "id": "go-unverified",
+    "scenario": "examples/go-unverified.md",
+    "action": "defer",
+    "provenance": "unverified",
+    "runtime": "unavailable",
+    "evidence": [
+      "K1",
+      "K2",
+      "K3"
+    ],
+    "connascence": "unknown"
+  }
+]

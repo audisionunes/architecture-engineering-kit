@@ -1,0 +1,13 @@
+# Local credentials and build output
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+target/
+build/
+dist/
+.idea/
+.vscode/
+__pycache__/
+*.pyc

@@ -1,9 +1,19 @@
 # Architecture Engineering Kit
 
-[Leia em português do Brasil](README.pt-BR.md)
+[Português (Brasil)](README.pt-BR.md)
 
-This repository is the starting point for the Architecture Engineering Kit.
+An open-source, AI-native architecture engineering toolkit for Java and Go.
 
-## License
+**Status:** pre-alpha. Features below are planned, not shipped.
 
-Licensed under the [Apache License, Version 2.0](LICENSE).
+| Layer | Purpose |
+|---|---|
+| Skills | Evidence-based architectural reasoning for coding agents |
+| Plugins | Tools for inspecting dependencies, decisions and topology |
+| Harnesses | Deterministic architecture checks and reproducible agent evaluations |
+
+Start with the [roadmap](ROADMAP.md) and [contribution guide](CONTRIBUTING.md). Report vulnerabilities privately according to [SECURITY.md](SECURITY.md).
+
+English is canonical; user-facing documentation must have a Brazilian Portuguese counterpart. The toolkit is designed for local-first use, without mandatory paid services. No proprietary code or data is accepted.
+
+Licensed under Apache-2.0. Inspired by general architecture engineering principles, including those discussed in *Fundamentals of Software Architecture* by Mark Richards and Neal Ford; this is an independent project, not an official companion.

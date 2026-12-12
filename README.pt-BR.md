@@ -1,9 +1,19 @@
 # Architecture Engineering Kit
 
-[Read in English](README.md)
+[English](README.md)
 
-Este repositório é o ponto de partida para o Architecture Engineering Kit.
+Kit open source de engenharia arquitetural AI-Native para Java e Go.
 
-## Licença
+**Estado:** pré-alpha. As funcionalidades abaixo estão planejadas, ainda não entregues.
 
-Distribuído sob a [Licença Apache, versão 2.0](LICENSE).
+| Camada | Finalidade |
+|---|---|
+| Skills | Raciocínio arquitetural baseado em evidências |
+| Plugins | Ferramentas de inspeção de dependências, decisões e topologia |
+| Harnesses | Validações determinísticas e avaliações reproduzíveis de agentes |
+
+Consulte o [roadmap](docs/pt-BR/roadmap.md), o [guia de contribuição](docs/pt-BR/contributing.md) e a [política de segurança](docs/pt-BR/security.md).
+
+Inglês é o idioma canônico; documentação voltada ao usuário deve ter versão em PT-BR. Execução local, sem serviços pagos obrigatórios. Não aceitamos código ou dados proprietários.
+
+Licença Apache-2.0. Inspirado em princípios de engenharia arquitetural, incluindo os discutidos em *Fundamentals of Software Architecture*, de Mark Richards e Neal Ford; projeto independente, não oficial.

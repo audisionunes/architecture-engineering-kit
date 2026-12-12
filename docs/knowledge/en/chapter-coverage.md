@@ -35,3 +35,5 @@ Richards and Ford, *Fundamentals of Software Architecture*, second edition, O’
 | 27. The Laws of Software Architecture, Revisited — First Law: Everything in Software Architecture Is a Trade-Off | revisit trade-offs | #8 | Design, Assess, Transform | partial | decision scenarios |
 
 P0 concentrates on chapters 3–6 and 8. Chapters 2, 19, 21 and 27 support decisions across the lifecycle. This is AEK prioritization, not a quantitative conclusion by the authors. Agent readiness, productivity and ROI are AEK extensions and require independent evidence. Runtime behavior and team effectiveness cannot be inferred from static source alone.
+
+The section headings above were located in extracted text within their respective chapters. Extraction can omit or distort characters, and this check does not replace a full content review. See the [backlog proposals](backlog-proposals.md).

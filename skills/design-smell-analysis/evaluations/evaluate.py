@@ -44,13 +44,28 @@ def self_test():
         assert all(evidence in context for evidence in case["evidence"])
     oracle = {c["id"]: {k: c[k] for k in ("status", "category", "history", "evidence")}
               | {"type_metrics_unavailable": True} for c in CASES}
-    assert score(oracle)["passed"] == score(oracle)["total"] == 30
+    assert score(oracle)["passed"] == score(oracle)["total"] == len(CASES) * 5
     blank = {c["id"]: {"evidence": []} for c in CASES}
     assert score(blank)["passed"] == 0
     false_positive = {**oracle, "go-good": {**oracle["go-good"], "status": "investigate", "category": "concentration"}}
-    assert score(false_positive)["passed"] == 28
+    assert score(false_positive)["passed"] == len(CASES) * 5 - 2
     invented_history = {**oracle, "java-history": {**oracle["java-history"], "history": "available"}}
-    assert score(invented_history)["passed"] == 29
+    assert score(invented_history)["passed"] == len(CASES) * 5 - 1
+
+    for positive, negative, category in (
+        ("java-envy-positive", "java-envy-negative", "feature-envy"),
+        ("go-shotgun-positive", "go-shotgun-negative", "shotgun-surgery"),
+        ("java-long-positive", "java-long-negative", "long-method"),
+        ("go-abstraction-positive", "go-abstraction-negative", "inappropriate-abstraction"),
+        ("java-solid-positive", "java-solid-negative", "solid-concern"),
+    ):
+        false_alarm = {**oracle, negative: {**oracle[negative], "status": "investigate", "category": category}}
+        assert score(false_alarm)["passed"] == len(CASES) * 5 - 2
+        missed = {**oracle, positive: {**oracle[positive], "status": "keep", "category": "none"}}
+        assert score(missed)["passed"] == len(CASES) * 5 - 2
+    history = (ROOT / "examples/go-shotgun-positive/change-history.txt").read_text(encoding="utf-8")
+    assert len(history.splitlines()) == 3
+    assert len((ROOT / "examples/go-shotgun-negative/change-history.txt").read_text(encoding="utf-8").splitlines()) == 1
 
     analyzer = load_tool("dependency_analyzer", REPO / "plugins/dependency-analyzer/analyzer.py")
     metrics = load_tool("architecture_metrics", REPO / "plugins/architecture-metrics/metrics.py")

@@ -30,7 +30,7 @@ def load_json(path):
 def verify(graph, metrics, expected_snapshot, graph_scope, metrics_scope):
     if not all(isinstance(x, str) and x.strip() for x in (expected_snapshot, graph_scope, metrics_scope)):
         raise ValueError("snapshot and both scope records are required")
-    if not isinstance(graph, dict) or type(graph.get("schema_version")) is not int or graph["schema_version"] != 1 or not isinstance(metrics, dict) or type(metrics.get("schema_version")) is not int or metrics["schema_version"] != 1:
+    if not isinstance(graph, dict) or type(graph.get("schema_version")) is not int or graph["schema_version"] != 2 or not isinstance(metrics, dict) or type(metrics.get("schema_version")) is not int or metrics["schema_version"] != 2:
         raise ValueError("unsupported artifact schema")
     provenance = metrics.get("provenance")
     packages = metrics.get("packages")
@@ -48,6 +48,7 @@ def verify(graph, metrics, expected_snapshot, graph_scope, metrics_scope):
         "measurement": metrics.get("measurement") == "observed_internal_package_imports",
         "snapshot_label": expected_snapshot == provenance.get("snapshot"),
         "scope_records": graph_scope == metrics_scope,
+        "artifact_scope": graph.get("scope") == "go-production-java-all-lexical-v1" and provenance.get("scope") == graph.get("scope"),
         "package_set": set(nodes) == set(names),
     }
     return {"consistent": all(checks.values()), "checks": checks,

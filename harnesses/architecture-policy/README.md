@@ -2,7 +2,7 @@
 
 [Português (Brasil)](README.pt-BR.md)
 
-Modes: Govern, Assess. This offline, read-only Python 3 tool evaluates a project-owned JSON policy against a Dependency Analyzer schema 1 graph by calling the existing [Go boundary check](../go-architecture/README.md). It does not execute target projects, policy commands or expressions, perform network access, replace the host's CI or agent runtime, or implement baseline and ratchet composition.
+Modes: Govern, Assess. This offline, read-only Python 3 tool evaluates a project-owned JSON policy against a production-scope Dependency Analyzer schema 2 graph by calling the existing [Go boundary check](../go-architecture/README.md). Schema 1 graphs are incompatible and produce incomplete results. The policy schema and report schema remain version 1. It does not execute target projects, policy commands or expressions, perform network access, replace the host's CI or agent runtime, or implement baseline and ratchet composition.
 
 ## Example
 
@@ -45,7 +45,7 @@ Output schema 1 includes the explicit date, canonical SHA-256 hashes of the grap
 - Exit **1** is `violation`: at least one unsuppressed violation and no incomplete rule.
 - Exit **2** is `incomplete` when any required rule lacks evidence, even alongside or after excepting violations. Invalid policy, invalid JSON, inaccessible input or tool failure also exits 2 with a diagnostic and no partial JSON.
 
-Unresolved imports in the source scope, including standard-library and external imports, are incomplete upstream. Missing scopes or malformed graph evidence yield incomplete rule results. A policy exception never changes an incomplete result. Rules and findings are sorted deterministically. These checks are only as complete as the source graph: build tags, workspace and external-resolution limitations remain. A graph hash establishes input identity, not snapshot authenticity, authorization or completeness. Verify provenance independently.
+Unknown or missing internal imports in the source scope are incomplete upstream. Inventory-backed standard-library and declared-external paths outside the forbidden direction are listed in `out_of_scope_imports`; they are not proof of package existence. Potentially in-scope unresolved imports, missing scopes or malformed graph evidence yield incomplete rule results. A policy exception never changes an incomplete result. Rules and findings are sorted deterministically. Checks remain subject to build tags, workspace and external-resolution limitations. A graph hash establishes input identity, not snapshot authenticity, authorization or completeness. Verify provenance independently.
 
 ## Java adapter contract
 

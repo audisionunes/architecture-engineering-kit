@@ -68,7 +68,7 @@ class GoGateTest(unittest.TestCase):
 
     def test_incomplete_evidence_blocks_even_with_violation(self):
         graph = self.graph("bad")
-        graph["unresolved_imports"].append({"source": "go:example.org/bad/domain", "import": "fmt"})
+        graph["unresolved_imports"].append({"source": "go:example.org/bad/domain", "import": "fmt", "kind": "unknown", "classification_evidence": None, "files": ["domain/order.go"]})
         result = self.gate(graph, policy("bad"))
         self.assertEqual(result.returncode, 2, result.stderr)
         data = json.loads(result.stdout)

@@ -54,7 +54,7 @@ class PolicyTest(unittest.TestCase):
 
     def test_incomplete_takes_precedence_and_cannot_be_suppressed(self):
         graph = copy.deepcopy(self.graph)
-        graph["unresolved_imports"].append({"source": "go:example.org/bad/domain", "import": "fmt"})
+        graph["unresolved_imports"].append({"source": "go:example.org/bad/domain", "import": "fmt", "kind": "unknown", "classification_evidence": None, "files": ["domain/order.go"]})
         p = policy()
         p["exceptions"] = [exception()]
         result = evaluate(p, graph, "2026-12-12")
@@ -123,7 +123,7 @@ class PolicyTest(unittest.TestCase):
             cases = [
                 ("policy", json.dumps(valid_policy).replace('"id": "DOMAIN-001"', '"id": "OTHER", "id": "DOMAIN-001"')),
                 ("policy", json.dumps(valid_policy).replace('"expires": "2026-12-31"', '"expires": "2025-01-01", "expires": "2026-12-31"')),
-                ("graph", json.dumps(self.graph).replace('"schema_version": 1', '"schema_version": 2, "schema_version": 1')),
+                ("graph", json.dumps(self.graph).replace('"schema_version": 2', '"schema_version": 1, "schema_version": 2')),
             ]
             for kind, content in cases:
                 with self.subTest(kind=kind, content=content):

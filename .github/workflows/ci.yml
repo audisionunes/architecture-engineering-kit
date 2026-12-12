@@ -17,3 +17,5 @@ jobs:
         run: python3 scripts/check_foundation.py
       - name: Verify architecture review fixtures and scorer
         run: python3 skills/architecture-review/evaluations/evaluate.py --self-test
+      - name: Verify architecture decision fixtures and scorer
+        run: python3 skills/architecture-decision/evaluations/evaluate.py --self-test

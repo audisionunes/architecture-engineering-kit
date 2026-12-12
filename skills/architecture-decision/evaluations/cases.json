@@ -1,0 +1,14 @@
+[
+  {
+    "id": "java",
+    "scenario": "examples/java.md",
+    "recommended": "modular-monolith",
+    "excluded": "separate-services"
+  },
+  {
+    "id": "go",
+    "scenario": "examples/golang.md",
+    "recommended": "durable-queue",
+    "excluded": "in-memory-buffer"
+  }
+]

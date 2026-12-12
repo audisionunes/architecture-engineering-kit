@@ -4,6 +4,12 @@
 
 **Status: blocked.** This document describes requirements and evidence for an independent review. AEK currently ships skill instructions and local evaluation scripts, not an agent runtime that enforces the controls below. Do not run a corporate pilot until the organization verifies the controls for its actual agent, platform and provider and explicitly approves the pilot. Local-first does not establish offline operation or prevent model providers and integrations from receiving code.
 
+## Responsibility and integration boundary
+
+For planning, assume an organization-approved security platform is available. This assumption is not evidence of a particular deployment. Integrate with approved controls for isolation, network security, authentication, authorization and data protection. AEK does not need to replace those platforms. Record the platform versions, integration prerequisites, configured restrictions, independent verification and unresolved gaps for the actual pilot.
+
+AEK remains responsible for the integrity and review of its skills, scripts, dependencies and distribution, safe defaults and relevant synthetic evaluations. The organization remains responsible for approval and the controls it operates. Keep issue #53 open until applicable evidence and review criteria are met.
+
 ## Scope and threat model
 
 Treat the target repository, pull requests, files, skill text, model output, tool output and third-party artifacts as untrusted. The following threats require review for each deployment.

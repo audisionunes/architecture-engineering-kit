@@ -26,11 +26,11 @@ Richards and Ford, *Fundamentals of Software Architecture*, second edition, O’
 | 18. Microservices Architecture — Data Isolation | assess service ownership | #10, #41 | Design, Assess | partial | boundary fixtures |
 | 19. Choosing the Appropriate Architecture Style — Decision Criteria | compare styles | #8, #41 | Design | partial | decision scenarios |
 | 20. Architectural Patterns — Communication | compare integration patterns | #11, #41 | Design, Assess | gap | contract scenarios |
-| 21. Architectural Decisions — The Last Responsible Moment | record and revisit decisions | #8 | Design, Transform | existing | decision fixtures |
+| 21. Architectural Decisions — Architectural Decision Antipatterns | record and revisit decisions | #8 | Design, Transform | existing | decision fixtures |
 | 22. Analyzing Architecture Risk — Risk Assessments | assess impact and uncertainty | #9 | Assess, Design | existing | risk fixtures |
 | 23. Diagramming Architecture — Diagramming | represent verified topology | #21 | Assess | planned | deterministic diagram fixtures |
-| 24. Making Teams Effective — Making Teams Effective | align collaboration and architecture | #41 | Design | gap | facilitated scenario |
-| 25. Negotiation and Leadership Skills — Negotiation and Leadership Skills | communicate trade-offs | gap | Design | gap | human-reviewed scenarios |
+| 24. Making Teams Effective — Collaboration | align collaboration and architecture | #41 | Design | gap | facilitated scenario |
+| 25. Negotiation and Leadership Skills — Negotiation and Facilitation | communicate trade-offs | gap | Design | gap | human-reviewed scenarios |
 | 26. Architectural Intersections — Architecture and Implementation | connect architecture to implementation | #7, #40 | Assess, Transform | partial | review and modernization fixtures |
 | 27. The Laws of Software Architecture, Revisited — First Law: Everything in Software Architecture Is a Trade-Off | revisit trade-offs | #8 | Design, Assess, Transform | partial | decision scenarios |
 

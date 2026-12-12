@@ -8,7 +8,7 @@ Richards and Ford, *Fundamentals of Software Architecture*, second edition, O’
 | --- | --- | --- | --- | --- | --- |
 | 1. Introduction — Laws of Software Architecture | trade-offs and context | #8 | Design, Assess, Transform, Govern | existing | decision fixtures |
 | 2. Architectural Thinking — Analyzing Trade-Offs | compare options | #8 | Design, Assess | existing | decision fixtures |
-| 3. Modularity — Measuring Modularity | coupling and cohesion | #36, #18 | Assess, Transform | planned | synthetic metric fixtures |
+| 3. Modularity — Measuring Modularity | coupling and cohesion | #36, #18 | Assess, Transform | partial | synthetic package graph fixtures |
 | 4. Architectural Characteristics Defined — Architectural Characteristics and System Design | define quality goals | #41 | Design, Assess | planned | requirements scenarios |
 | 5. Identifying Architectural Characteristics — Extracting Architectural Characteristics from Domain Concerns | prioritize quality goals | #41 | Design | planned | requirements scenarios |
 | 6. Measuring and Governing Architecture Characteristics — Governance and Fitness Functions | enforce measurable constraints | #39, #16 | Assess, Govern | planned | pass/fail policy fixtures |

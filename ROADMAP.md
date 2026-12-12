@@ -13,3 +13,5 @@ Planned milestones, not release commitments.
 | v1.0.0 Agentic engineering | Agent workflow, PR review, evaluation, examples, installation | End-to-end examples, documented limitations and release checklist |
 
 See [GitHub Issues](https://github.com/audisionunes/architecture-engineering-kit/issues) for implementation tracking.
+
+Lifecycle direction spans Design, Assess, Transform and Govern. [AEK-031](https://github.com/audisionunes/architecture-engineering-kit/issues/41) covers design workflows and [AEK-030](https://github.com/audisionunes/architecture-engineering-kit/issues/40) covers modernization. Product acceptance scenarios remain planned.

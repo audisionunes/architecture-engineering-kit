@@ -1,0 +1,28 @@
+[
+  {
+    "id": "java",
+    "scenario": "examples/java.md",
+    "risk": "missing-outbox",
+    "impact": "high",
+    "likelihood": "high",
+    "confidence": "high",
+    "evidence": [
+      "J1",
+      "J2",
+      "J3"
+    ]
+  },
+  {
+    "id": "go",
+    "scenario": "examples/golang.md",
+    "risk": "shutdown-drops-accepted-work",
+    "impact": "moderate",
+    "likelihood": "unknown",
+    "confidence": "moderate",
+    "evidence": [
+      "G1",
+      "G2",
+      "G3"
+    ]
+  }
+]

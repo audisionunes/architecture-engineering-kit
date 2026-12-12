@@ -17,3 +17,12 @@ Start with the [roadmap](ROADMAP.md) and [contribution guide](CONTRIBUTING.md). 
 English is canonical; user-facing documentation must have a Brazilian Portuguese counterpart. The toolkit is designed for local-first use, without mandatory paid services. No proprietary code or data is accepted.
 
 Licensed under Apache-2.0. Inspired by general architecture engineering principles, including those discussed in *Fundamentals of Software Architecture* by Mark Richards and Neal Ford; this is an independent project, not an official companion.
+
+## Operating modes
+
+- **Design** develops an architecture from business requirements and constraints.
+- **Assess** diagnoses existing systems using evidence and deterministic metrics.
+- **Transform** plans and executes approved incremental changes while preserving behavior, contracts and data integrity.
+- **Govern** checks decisions continuously through fitness functions and CI quality gates.
+
+Capabilities declare their supported modes. Choose architectural styles based on business purpose, evidence and trade-offs. Target application changes require explicit approval.

@@ -15,3 +15,7 @@ Produce a risk register for the specified scope and time horizon. Read the [risk
 4. Rate impact and likelihood separately for the stated horizon using the matrix. Record confidence separately. Leave unsupported ratings unknown and identify the evidence needed to resolve them. Avoid invented probabilities and numerical scores.
 5. Propose a proportionate mitigation or evidence-gathering step, a verification method, and an owner and review trigger. Mark unassigned owners as TBD. Reassess residual risk after controls are demonstrated. Leave formal acceptance to the responsible owner.
 6. Present the highest priorities and material unknowns first. Include the scope, assumptions, evidence limits and follow-up decisions. Use the structured format in the [evaluation protocol](evaluations/README.md) only for synthetic evaluations.
+
+## Lifecycle application
+
+Supported modes: Design, Assess, Transform. Ground constructive alternatives in business purpose, requirements, constraints, trade-offs and available evidence. For greenfield work, state assumptions and propose verifiable boundaries or decisions. For brownfield work, consider existing behavior, contracts, data integrity, migration sequence and rollback. Obtain explicit approval before modifying a target application. Architectural styles require justification in context.

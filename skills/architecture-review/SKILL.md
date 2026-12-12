@@ -33,3 +33,7 @@ Provide a scope summary, documented constraints, findings ordered by severity, v
 Deterministic policy failures may block merging under repository policy; subjective assessments are advisory and require human review. Do not merge or modify code during a review unless separately authorized.
 
 For language guidance see [references/review-guide.md](references/review-guide.md). For the optional evaluation output contract see [evaluations/README.md](evaluations/README.md).
+
+## Lifecycle application
+
+Supported modes: Assess, Design. Ground constructive alternatives in business purpose, requirements, constraints, trade-offs and available evidence. For greenfield work, state assumptions and propose verifiable boundaries or decisions. For brownfield work, consider existing behavior, contracts, data integrity, migration sequence and rollback. Obtain explicit approval before modifying a target application. Architectural styles require justification in context.

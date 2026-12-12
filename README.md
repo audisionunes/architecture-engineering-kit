@@ -4,6 +4,8 @@
 
 An open-source, AI-native architecture engineering toolkit for Java and Go.
 
+AEK is the engineering foundation of a broader product-oriented agentic engineering strategy. Leadership enablement is a separate prospective workstream outside the AEK MVP. See the [strategic record](https://github.com/audisionunes/architecture-engineering-kit/issues/52).
+
 **Status:** pre-alpha. Features below are planned, not shipped.
 
 **Enterprise use disclaimer:** AEK is an open-source, pre-alpha toolkit, not a certified security product or an agent isolation boundary. Before using it with corporate repositories or information, obtain your organization's authorization and review the exact version, executable components, agent runtime, model/provider and data flows. Use organization-approved controls for isolation, network access, authentication, authorization and data protection. Local-first does not mean offline. Do not expose proprietary code, credentials or data to unauthorized services. If required controls or evidence are missing, do not proceed. No guarantee of security or compliance is implied. See the [enterprise adoption security gate](docs/en/enterprise-adoption-security.md).

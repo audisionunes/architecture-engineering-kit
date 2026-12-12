@@ -18,6 +18,8 @@ O AEK é a base de engenharia de uma estratégia mais ampla de engenharia agenti
 | Plugins | Ferramentas de inspeção de dependências, decisões e topologia |
 | [Harnesses](harnesses/architecture-gates/README.pt-BR.md) | Validações determinísticas e avaliações reproduzíveis de agentes |
 
+Explore as [aplicações sintéticas de referência](reference-applications/README.pt-BR.md).
+
 Consulte o [roadmap](docs/pt-BR/roadmap.md), o [guia de contribuição](docs/pt-BR/contributing.md) e a [política de segurança](docs/pt-BR/security.md). Veja os [princípios de arquitetura para Java e Go](docs/pt-BR/architecture-principles.md).
 
 Inglês é o idioma canônico; documentação voltada ao usuário deve ter versão em PT-BR. Execução local, sem serviços pagos obrigatórios. Não aceitamos código ou dados proprietários.

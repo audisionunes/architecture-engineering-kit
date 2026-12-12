@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "QUOTE-BOUNDARY",
+      "kind": "go-import-boundary",
+      "language": "go",
+      "source": "example.org/aek/reference-go/domain",
+      "forbidden": "example.org/aek/reference-go/audit"
+    }
+  ],
+  "exceptions": []
+}

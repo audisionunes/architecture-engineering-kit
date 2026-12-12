@@ -43,6 +43,8 @@ jobs:
         run: python3 -m unittest discover -s harnesses/architecture-gates -p 'test_*.py'
       - name: Verify architecture fitness harness
         run: python3 -m unittest discover -s harnesses/architecture-fitness -p 'test_*.py'
+      - name: Verify reference application evidence
+        run: python3 -m unittest discover -s reference-applications -p 'test_*.py'
   java-architecture:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -68,3 +70,25 @@ jobs:
           export JAVA_HOME="$JAVA_HOME_17_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
           python3 harnesses/architecture-fitness/verify_java_integration.py
+
+      - name: Verify Java reference application
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          mvn -B -ntp -f reference-applications/java/pom.xml clean test
+  go-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GOPROXY: "off"
+      GOSUMDB: "off"
+      GOTOOLCHAIN: "local"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify Go reference application
+        working-directory: reference-applications/go
+        run: |
+          go version
+          go test ./...

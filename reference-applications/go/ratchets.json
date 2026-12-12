@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "scope": "reference-go-production",
+  "metrics": [
+    {
+      "package": "go:example.org/aek/reference-go/domain",
+      "metric": "ce",
+      "direction": "non_increasing"
+    }
+  ],
+  "exceptions": [],
+  "java_checks": []
+}

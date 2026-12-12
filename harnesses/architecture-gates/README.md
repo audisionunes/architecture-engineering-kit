@@ -83,8 +83,10 @@ isolation; do not execute untrusted target builds or scripts with privileged
 credentials. Avoid `pull_request_target` for untrusted code. GitHub Actions
 used by AEK remain full-SHA pinned with checkout credentials not persisted.
 
-The Go graph is lexical, not compiler-resolved: unresolved imports and missing
-scope produce incomplete evidence, and unsupported constructs and analyzer
+The Go graph is lexical, not compiler-resolved: unknown or potentially in-scope
+unresolved imports and missing scope produce incomplete evidence. Known
+out-of-scope standard-library and declared-external imports remain reported.
+Unsupported constructs and analyzer
 limits remain applicable. The Go gate cannot establish runtime behavior or
 semantic completeness. Java fixture success likewise does not prove a target's
 architecture. See the linked harness and analyzer documentation before relying

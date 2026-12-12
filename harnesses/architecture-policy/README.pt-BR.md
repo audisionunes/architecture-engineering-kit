@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Modos: Govern, Assess. Esta ferramenta Python 3 offline e somente leitura avalia uma política JSON do projeto sobre um grafo de esquema 1 do Analisador de Dependências, chamando a [verificação Go existente](../go-architecture/README.pt-BR.md). Ela não executa projetos alvo, comandos ou expressões de políticas, não acessa a rede, não substitui o CI ou ambiente de agentes e não implementa baselines ou ratchets.
+Modos: Govern, Assess. Esta ferramenta Python 3 offline e somente leitura avalia uma política JSON sobre o grafo de produção schema 2 do Analisador de Dependências, chamando a [verificação Go existente](../go-architecture/README.pt-BR.md). Grafos schema 1 são incompatíveis e produzem resultado incompleto; os schemas da política e do relatório continuam na versão 1. Não executa projetos alvo, comandos ou expressões de políticas, não acessa a rede, não substitui CI ou ambiente de agentes e não implementa baselines ou ratchets.
 
 ## Exemplo
 
@@ -45,7 +45,7 @@ A saída de esquema 1 inclui data explícita, hashes SHA-256 canônicos do grafo
 - Saída **1** indica `violation`: pelo menos uma violação sem exceção e nenhuma regra incompleta.
 - Saída **2** indica `incomplete` quando qualquer regra obrigatória carece de evidências, inclusive junto a violações ou após dispensá-las. Política ou JSON inválido, entrada inacessível e falha da ferramenta também retornam 2 com diagnóstico e sem JSON parcial.
 
-Imports não resolvidos no escopo de origem, inclusive bibliotecas padrão e externas, tornam o resultado incompleto. Escopos ausentes ou grafo malformado produzem regra incompleta. Uma exceção nunca altera esse estado. Regras e achados são ordenados deterministicamente. As verificações dependem do grafo: permanecem limitações de build tags, workspace e resolução externa. Um hash identifica a entrada, sem comprovar autenticidade do snapshot, autorização ou completude. Verifique a proveniência independentemente.
+Imports desconhecidos ou internos ausentes no escopo de origem tornam o resultado incompleto. Caminhos da biblioteca padrão comprovados pelo inventário e externos declarados fora da direção proibida aparecem em `out_of_scope_imports`, sem comprovar existência do pacote. Imports potencialmente no escopo proibido, escopos ausentes ou grafo malformado produzem regra incompleta. Uma exceção nunca altera esse estado. Regras e achados são ordenados deterministicamente. Permanecem limitações de build tags, workspace e resolução externa. Um hash identifica a entrada, sem comprovar autenticidade do snapshot, autorização ou completude. Verifique a proveniência independentemente.
 
 ## Contrato para adaptador Java
 

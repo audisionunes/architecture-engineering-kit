@@ -80,8 +80,9 @@ credenciais privilegiadas. Evite `pull_request_target` para código não
 confiável. As actions do AEK continuam fixadas por SHA completo e o checkout
 não persiste credenciais.
 
-O grafo Go é lexical, sem resolução pelo compilador: imports não resolvidos e
-escopo ausente resultam em evidência incompleta, e continuam valendo as
+O grafo Go é lexical, sem resolução pelo compilador: imports desconhecidos ou
+potencialmente no escopo proibido e escopo ausente resultam em evidência
+incompleta. Imports conhecidos fora do escopo continuam registrados. Valem as
 limitações do analisador e de construções não suportadas. O gate Go não prova
 comportamento em execução ou completude semântica. O sucesso das fixtures Java
 tampouco comprova a arquitetura do projeto. Consulte a documentação dos

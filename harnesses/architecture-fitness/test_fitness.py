@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from fitness import compare, digest
+from fitness import capture_baseline, compare, digest
 
 ROOT = Path(__file__).resolve().parents[2]
 ANALYZER = ROOT / "plugins/dependency-analyzer/analyzer.py"
@@ -31,15 +31,19 @@ def run(args, expected=0):
     return result
 
 
-def make_snapshot(root, revision, files=1, extra=False, unresolved=False, java=None):
+def make_snapshot(root, revision, files=1, extra=False, unresolved=False, java=None,
+                  known_imports=False, unknown_outside=False):
     source = root / revision
     (source / "domain").mkdir(parents=True)
     (source / "infra").mkdir()
-    (source / "go.mod").write_text("module example.org/fixture\n\ngo 1.20\n")
-    (source / "infra/store.go").write_text("package infra\n")
+    (source / "go.mod").write_text("module example.org/fixture\n\ngo 1.20\n" +
+                                   ("require example.org/external v1.0.0\n" if known_imports else ""))
+    (source / "infra/store.go").write_text("package infra\n" +
+                                           ('import _ "unknown.example/thing"\n' if unknown_outside else ""))
     (source / "domain/order.go").write_text(
         'package domain\n' + ('import _ "example.org/fixture/infra"\n' if files else "") +
-        ('import _ "example.org/missing"\n' if unresolved else ""))
+        ('import _ "example.org/missing"\n' if unresolved else "") +
+        ('import "fmt"\nimport _ "example.org/external/pkg"\n' if known_imports else ""))
     if files > 1:
         (source / "domain/second.go").write_text('package domain\nimport _ "example.org/fixture/infra"\n')
     if extra:
@@ -60,6 +64,15 @@ def make_snapshot(root, revision, files=1, extra=False, unresolved=False, java=N
 def baseline(snapshot, config):
     return {"schema_version": 1, "snapshot": snapshot, "snapshot_sha256": digest(snapshot),
             "ratchets_sha256": digest({k: v for k, v in config.items() if k != "exceptions"})}
+
+
+def evaluate_policy(root, snapshot, config, date, expected):
+    path = root / (snapshot["snapshot"] + "-custom-policy.json")
+    path.write_text(json.dumps(config), encoding="utf-8")
+    snapshot["policy"] = copy.deepcopy(config)
+    snapshot["policy_result"] = json.loads(run([
+        POLICY, "--graph", root / (snapshot["snapshot"] + "-graph.json"),
+        "--policy", path, "--date", date], expected).stdout)
 
 
 class FitnessTest(unittest.TestCase):
@@ -146,9 +159,25 @@ class FitnessTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "versions"):
             self.evaluate(current)
         current = make_snapshot(self.root, "bad-schema")
-        current["metrics"]["schema_version"] = 2
+        current["metrics"]["schema_version"] = 1
         with self.assertRaisesRegex(ValueError, "schema"):
             self.evaluate(current)
+        current = make_snapshot(self.root, "bad-graph-schema")
+        current["policy_result"]["provenance"]["graph_schema_version"] = 1
+        with self.assertRaisesRegex(ValueError, "provenance"):
+            self.evaluate(current)
+        current = make_snapshot(self.root, "bad-scope")
+        current["metrics"]["provenance"]["scope"] = "old-test-inclusive"
+        with self.assertRaisesRegex(ValueError, "provenance"):
+            self.evaluate(current)
+        current = make_snapshot(self.root, "bad-count")
+        del current["metrics"]["provenance"]["uncertain_import_count"]
+        with self.assertRaisesRegex(ValueError, "uncertain"):
+            self.evaluate(current)
+        for invalid in (True, -1, 1):
+            current["metrics"]["provenance"]["uncertain_import_count"] = invalid
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "uncertain"):
+                self.evaluate(current)
         current = make_snapshot(self.root, "changed-policy")
         current["policy"]["rules"][0]["source"] = "example.org/fixture"
         current["policy_result"]["provenance"]["policy_sha256"] = digest(current["policy"])
@@ -181,6 +210,100 @@ class FitnessTest(unittest.TestCase):
         self.assertEqual(self.evaluate(current)["decision"], "violation")
         current["java"]["reference"]["status"] = "pass"
         self.assertEqual(self.evaluate(current)["decision"], "pass")
+
+    def test_real_known_imports_do_not_block_metrics_but_uncertain_imports_do(self):
+        self.config["metrics"] = [{"package": "go:example.org/fixture/domain", "metric": "ce", "direction": "non_increasing"}]
+        self.old = make_snapshot(self.root, "known-old", known_imports=True)
+        current = make_snapshot(self.root, "known-current", known_imports=True)
+        prov = current["metrics"]["provenance"]
+        self.assertEqual((prov["unresolved_import_count"], prov["uncertain_import_count"]), (2, 0))
+        self.assertEqual(len(current["policy_result"]["rules"][0]["out_of_scope_imports"]), 2)
+        self.assertEqual(capture_baseline(self.old, self.config)["snapshot_sha256"], digest(self.old))
+        self.assertEqual(self.evaluate(current)["decision"], "pass")
+        current = make_snapshot(self.root, "unknown-outside", known_imports=True, unknown_outside=True)
+        self.assertNotEqual(current["policy_result"]["decision"], "incomplete")
+        self.assertEqual(current["metrics"]["provenance"]["uncertain_import_count"], 1)
+        self.assertEqual(self.evaluate(current)["decision"], "incomplete")
+
+    def test_expired_or_revoked_baseline_waiver_requires_separate_authorization(self):
+        ident = self.old["policy_result"]["rules"][0]["findings"][0]["identity"]
+        waiver = {"id": "TEMP", **ident, "rationale": "temporary", "owner": "team",
+                  "approval": "review", "expires": "2026-12-11"}
+        policy = {**copy.deepcopy(RULES), "exceptions": [waiver]}
+        evaluate_policy(self.root, self.old, policy, "2026-12-10", 0)
+        current = make_snapshot(self.root, "expired")
+        evaluate_policy(self.root, current, policy, DATE, 1)
+        self.assertEqual(current["policy_result"]["exceptions"][0]["status"], "expired")
+        snapshot_path, config_path = self.root / "capture.json", self.root / "ratchets.json"
+        baseline_path, current_path = self.root / "baseline.json", self.root / "current.json"
+        snapshot_path.write_text(json.dumps(self.old), encoding="utf-8")
+        config_path.write_text(json.dumps(self.config), encoding="utf-8")
+        baseline_path.write_text(run([FITNESS, "baseline", "--snapshot", snapshot_path,
+                                      "--config", config_path]).stdout, encoding="utf-8")
+        current_path.write_text(json.dumps(current), encoding="utf-8")
+        command = [FITNESS, "evaluate", "--baseline", baseline_path, "--current", current_path,
+                   "--config", config_path, "--date", DATE]
+        report = json.loads(run(command, 1).stdout)
+        self.assertEqual(report["findings"][0]["status"], "authorization_lost")
+        self.assertTrue(report["findings"][0]["baseline_finding"]["suppressed"])
+        self.assertFalse(report["findings"][0]["current_finding"]["suppressed"])
+        # Revocation is a distinct policy change with the same unchanged finding.
+        evaluate_policy(self.root, current, RULES, DATE, 1)
+        current_path.write_text(json.dumps(current), encoding="utf-8")
+        self.assertEqual(json.loads(run(command, 1).stdout)["findings"][0]["status"], "authorization_lost")
+        self.config["exceptions"] = [{"id": "LEGACY", "identity": ident, "max_evidence_files": 1,
+            "expires": DATE, "owner": "team", "approval": "independent-review", "rationale": "approved legacy"}]
+        config_path.write_text(json.dumps(self.config), encoding="utf-8")
+        report = json.loads(run(command, 0).stdout)
+        self.assertEqual(report["ratchet_exceptions"][0]["status"], "applied")
+        self.assertEqual(report["findings"][0]["exception_id"], "LEGACY")
+        self.config["exceptions"][0]["expires"] = "2026-12-11"
+        config_path.write_text(json.dumps(self.config), encoding="utf-8")
+        self.assertEqual(json.loads(run(command, 1).stdout)["ratchet_exceptions"][0]["status"], "expired")
+
+    def test_still_active_baseline_waiver_stays_temporary(self):
+        ident = self.old["policy_result"]["rules"][0]["findings"][0]["identity"]
+        waiver = {"id": "TEMP", **ident, "rationale": "temporary", "owner": "team",
+                  "approval": "review", "expires": "2026-12-31"}
+        policy = {**copy.deepcopy(RULES), "exceptions": [waiver]}
+        evaluate_policy(self.root, self.old, policy, "2026-12-10", 0)
+        current = make_snapshot(self.root, "still-suppressed")
+        evaluate_policy(self.root, current, policy, DATE, 0)
+        report = self.evaluate(current)
+        self.assertEqual((report["decision"], report["findings"][0]["status"]), ("pass", "tolerated"))
+        self.assertEqual(report["policy_exceptions"]["current"][0]["status"], "applied")
+
+    def test_baseline_capture_rejects_missing_required_evidence(self):
+        snapshot_path, config_path = self.root / "capture.json", self.root / "ratchets.json"
+        command = [FITNESS, "baseline", "--snapshot", snapshot_path, "--config", config_path]
+        for metric in ("abstractness", "distance"):
+            self.config["metrics"] = [{"package": "go:example.org/fixture/domain", "metric": metric,
+                                       "direction": "non_increasing"}]
+            snapshot_path.write_text(json.dumps(self.old), encoding="utf-8")
+            config_path.write_text(json.dumps(self.config), encoding="utf-8")
+            self.assertEqual(run(command, 2).stdout, "")
+        self.config["metrics"][0]["package"] = "go:missing"
+        config_path.write_text(json.dumps(self.config), encoding="utf-8")
+        self.assertEqual(run(command, 2).stdout, "")
+        self.config["metrics"] = []
+        self.config["java_checks"] = ["reference"]
+        for value in (None, {"status": "incomplete", "snapshot": "old", "scope": "synthetic-go", "sha256": "a" * 64},
+                      {"status": "violation", "snapshot": "old", "scope": "synthetic-go", "sha256": "a" * 64},
+                      {"status": "pass", "snapshot": "other", "scope": "synthetic-go", "sha256": "a" * 64}):
+            snapshot = copy.deepcopy(self.old)
+            snapshot["java"] = {} if value is None else {"reference": value}
+            snapshot_path.write_text(json.dumps(snapshot), encoding="utf-8")
+            config_path.write_text(json.dumps(self.config), encoding="utf-8")
+            self.assertEqual(run(command, 2).stdout, "")
+        snapshot["java"]["reference"]["snapshot"] = "old"
+        snapshot_path.write_text(json.dumps(snapshot), encoding="utf-8")
+        self.assertEqual(run(command, 0).returncode, 0)
+        unknown = make_snapshot(self.root, "unknown-baseline", unknown_outside=True)
+        self.config["java_checks"] = []
+        self.config["metrics"] = [{"package": "go:example.org/fixture/domain", "metric": "ce", "direction": "non_increasing"}]
+        snapshot_path.write_text(json.dumps(unknown), encoding="utf-8")
+        config_path.write_text(json.dumps(self.config), encoding="utf-8")
+        self.assertEqual(run(command, 2).stdout, "")
 
     def test_cli_deterministic_duplicate_keys_and_no_baseline_mutation(self):
         current = make_snapshot(self.root, "current")

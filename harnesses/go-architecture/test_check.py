@@ -43,9 +43,9 @@ class BoundaryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "scopes"):
             check(graph, args[0], "example.org/missing", args[2])
         missing = copy.deepcopy(graph)
-        missing["unresolved_imports"].append({"source": "go:example.org/good/domain", "import": "fmt"})
+        missing["unresolved_imports"].append({"source": "go:example.org/good/domain", "import": "fmt", "kind": "unknown", "classification_evidence": None, "files": ["domain/order.go"]})
         self.assertEqual(check(missing, *args)["status"], "incomplete")
-        for invalid in ({}, {**graph, "schema_version": 2}, {**graph, "nodes": []},
+        for invalid in ({}, {**graph, "schema_version": 1}, {**graph, "nodes": []},
                         {**graph, "edges": [{"source": [], "target": "go:x"}]}):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 check(invalid, *args)
@@ -87,7 +87,7 @@ class BoundaryTest(unittest.TestCase):
             result = subprocess.run(command, capture_output=True, text=True, check=False)
             self.assertEqual(result.returncode, 1)
             self.assertEqual(json.loads(result.stdout)["status"], "violation")
-            graph["unresolved_imports"].append({"source": "go:example.org/bad/domain", "import": "fmt"})
+            graph["unresolved_imports"].append({"source": "go:example.org/bad/domain", "import": "fmt", "kind": "unknown", "classification_evidence": None, "files": ["domain/order.go"]})
             path.write_text(json.dumps(graph), encoding="utf-8")
             result = subprocess.run(command, capture_output=True, text=True, check=False)
             self.assertEqual(result.returncode, 2)

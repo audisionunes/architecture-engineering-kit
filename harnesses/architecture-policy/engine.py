@@ -125,6 +125,7 @@ def evaluate(policy, graph, evaluation_date):
             "violation" if any(not item["suppressed"] for item in findings) else "pass")
         results.append({"rule_id": rid, "status": status, "upstream_status": outcome["status"],
                         "findings": findings, "unresolved_in_source": outcome["unresolved_in_source"],
+                        "out_of_scope_imports": outcome["out_of_scope_imports"],
                         "limitations": outcome["input_limitations"] + outcome["limitations"]})
     exception_report = []
     for identity, exception in sorted(exceptions.items()):

@@ -59,9 +59,9 @@ class MetricsTest(unittest.TestCase):
                                 measure(changed, "fixture-v1")["provenance"]["graph_sha256"])
 
     def test_invalid_graph_and_version(self):
-        graph = {"schema_version": 1, "nodes": ["java:a", "java:b"], "edges": [],
+        graph = {"schema_version": 2, "scope": "go-production-java-all-lexical-v1", "exclusions": {"go_test_files": 0}, "go_stdlib_inventory": {"version": "go1.23.12", "source_commit": "dd8b7ad9268c2fbde675132a41b4e4da02eef94d"}, "go_modules": [], "nodes": ["java:a", "java:b"], "edges": [],
                  "unresolved_imports": [], "limitations": [], "cycles": []}
-        for invalid in (None, {}, {**graph, "schema_version": 2}, {**graph, "schema_version": True},
+        for invalid in (None, {}, {**graph, "schema_version": 1}, {**graph, "schema_version": True},
                         {**graph, "nodes": ["java:a", "java:a"]},
                         {**graph, "edges": [{"source": "java:a", "target": "java:missing",
                                                "kind": "static-import", "evidence": ["x"]}]}):
@@ -72,7 +72,7 @@ class MetricsTest(unittest.TestCase):
         nodes = ["go:hub"] + [f"go:p{i}" for i in range(12)]
         edges = [{"source": n, "target": "go:hub", "kind": "static-import", "evidence": ["p.go"]}
                  for n in nodes[1:]]
-        graph = {"schema_version": 1, "nodes": nodes, "edges": edges,
+        graph = {"schema_version": 2, "scope": "go-production-java-all-lexical-v1", "exclusions": {"go_test_files": 0}, "go_stdlib_inventory": {"version": "go1.23.12", "source_commit": "dd8b7ad9268c2fbde675132a41b4e4da02eef94d"}, "go_modules": [], "nodes": nodes, "edges": edges,
                  "unresolved_imports": [], "limitations": [], "cycles": []}
         hub = next(x for x in measure(graph, "v1")["packages"] if x["package"] == "go:hub")
         self.assertEqual((hub["ca"], hub["ce"], hub["instability"]), (12, 0, 0.0))
@@ -91,4 +91,3 @@ class MetricsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

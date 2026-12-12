@@ -25,7 +25,11 @@ The input snapshot is a JSON object with these exact fields:
 | `java` | Object of independently collected check evidence, described below; use `{}` when not required. |
 
 Both producers must reference the same canonical graph hash and schema. The
-policy result must match its policy hash. Versions, measurement convention,
+policy result must match its policy hash. This harness requires graph and
+metrics schema 2 with producer scope `go-production-java-all-lexical-v1`;
+schema 1 is incompatible and old baselines must be recaptured after review.
+The snapshot's project-owned `scope` remains a separate identifier.
+Versions, measurement convention,
 scope and policy rule semantics must match across snapshots. A hash identifies
 bytes/values; it does not prove origin or authorization. Version identifiers,
 scope and revision are assertions by the caller and require independent
@@ -49,8 +53,12 @@ Use a project-owned ratchet configuration, for example:
 
 Allowed metrics are `ca`, `ce`, `instability`, `abstractness` and
 `distance`; directions are `non_increasing` and `non_decreasing`.
-Unavailable, null or missing selected metrics and unresolved imports produce
-incomplete results, never zero. Abstractness and distance are currently
+Unavailable, null or missing selected metrics and a nonzero
+`uncertain_import_count` produce incomplete results, never zero. Known
+inventory-backed standard-library and declared-external imports remain in
+the total unresolved count but do not by themselves make metric evidence
+incomplete. Their classification does not prove package availability. The
+policy rule still blocks potentially forbidden unresolved imports. Abstractness and distance are currently
 unavailable from the existing producer. New and removed packages are reported;
 a selected package missing in either snapshot makes its comparison incomplete.
 Ratchets are project decisions, not universal quality thresholds.
@@ -83,7 +91,10 @@ See the [policy engine](../architecture-policy/README.md) and
 commands and output contracts. Baseline capture is explicit; redirect only
 after reviewing success, write outside the analyzed snapshot, and review and
 protect the result as baseline.json before evaluating. Never overwrite an
-existing baseline with an unreviewed capture. Evaluation never updates it. Configuration excluding
+existing baseline with an unreviewed capture. Capture rejects incomplete
+policy results, uncertain evidence for selected metrics, missing or null
+required metrics, and absent, invalid or non-passing required Java evidence.
+Evaluation never updates it. Configuration excluding
 exceptions is bound to the baseline; changing the scope, ratchets or required
 Java checks requires explicit review and recapture. Changing policy rules or
 tool versions is rejected. Policy exceptions and ratchet exceptions can
@@ -94,18 +105,25 @@ not a contributor-controlled date. Fixed dates are only for synthetic tests.
 ## Findings and exceptions
 
 Finding identity is exact `rule_id`, source package and target package.
-An unchanged or reduced evidence-file count is tolerated legacy debt; an
+An unchanged or reduced evidence-file count is tolerated legacy debt when its
+baseline finding was unsuppressed, or its upstream exception remains active; an
 absent finding is resolved. A new edge or increased count of distinct evidence
 files for the same edge is a violation. This observable count is not semantic
 severity: changed content or replacement of one file by another is not detected
 as worsening if the count does not increase. Source evidence and upstream
 suppression details remain in the report.
 
-To cover a new/worsened edge, a separate exact ratchet exception must have
+If a baseline finding was suppressed by a temporary upstream exception and
+the current finding is no longer suppressed, it is `authorization_lost`
+and blocks even with unchanged or reduced evidence. Expiry or revocation does
+not turn the temporary waiver into permanent baseline authorization.
+
+To cover a new/worsened edge or lost authorization, a separately approved exact ratchet exception must have
 `id`, `identity` (with `rule_id`, `source`, `target`),
 `max_evidence_files`, `expires` (inclusive YYYY-MM-DD), `owner`,
 `approval` and `rationale`. Its count limit must cover the current finding.
-Upstream policy exceptions alone do not authorize new or worsened debt.
+Upstream policy exceptions alone do not authorize new or worsened debt, or
+replace separate authorization when a baseline waiver is lost.
 The report retains both sets of exceptions and their decisions, including
 expired and insufficient coverage. Approval labels are not proof of approval;
 host controls must verify it independently. Incomplete evidence takes

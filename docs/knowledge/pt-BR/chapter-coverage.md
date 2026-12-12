@@ -8,7 +8,7 @@ Mark Richards e Neal Ford, *Fundamentals of Software Architecture*, segunda edi�
 | --- | --- | --- | --- | --- | --- |
 | 1. Introduction — Laws of Software Architecture | contrapartidas e contexto | #8 | Design, Assess, Transform, Govern | existente | decision fixtures |
 | 2. Architectural Thinking — Analyzing Trade-Offs | comparar opções | #8 | Design, Assess | existente | decision fixtures |
-| 3. Modularity — Measuring Modularity | acoplamento e coesão | #36, #18 | Assess, Transform | planejado | synthetic metric fixtures |
+| 3. Modularity — Measuring Modularity | acoplamento e coesão | #36, #18 | Assess, Transform | parcial | fixtures sintéticas de grafos de pacotes |
 | 4. Architectural Characteristics Defined — Architectural Characteristics and System Design | definir objetivos de qualidade | #41 | Design, Assess | planejado | requirements scenarios |
 | 5. Identifying Architectural Characteristics — Extracting Architectural Characteristics from Domain Concerns | priorizar objetivos de qualidade | #41 | Design | planejado | requirements scenarios |
 | 6. Measuring and Governing Architecture Characteristics — Governance and Fitness Functions | verificar restrições | #39, #16 | Assess, Govern | planejado | pass/fail policy fixtures |

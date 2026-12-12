@@ -35,3 +35,16 @@ jobs:
         run: python3 skills/design-smell-analysis/evaluations/evaluate.py --self-test
       - name: Verify architectural refactoring scenarios and scorer
         run: python3 skills/architectural-refactoring/evaluations/evaluate.py --self-test
+  java-architecture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify Java architecture fixtures
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
+          mvn -B -ntp -f harnesses/java-architecture/pom.xml clean test

@@ -1,0 +1,17 @@
+name: Feature
+description: Propose a scoped improvement
+title: "[Feature]: "
+body:
+  - type: textarea
+    attributes:
+      label: Problem and expected outcome
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Risks, dependencies and alternatives

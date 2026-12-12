@@ -18,6 +18,8 @@ MODULE = re.compile(r"(?m)^\s*module\s+([^\s]+)")
 MAX_FILE_BYTES = 2 * 1024 * 1024
 MAX_FILES = 20000
 MAX_TOTAL_BYTES = 64 * 1024 * 1024
+MAX_ENTRIES = 100000
+MAX_DIRECTORIES = 10000
 
 
 def read_file(path):
@@ -42,24 +44,70 @@ def read_file(path):
 
 
 def source_files(root):
-    def fail(error):
-        raise error
+    pending = [root]
+    entries_seen = 0
+    directories_seen = 1
+    while pending:
+        directory = pending.pop()
+        with os.scandir(directory) as entries:
+            for entry in entries:
+                entries_seen += 1
+                if entries_seen > MAX_ENTRIES:
+                    raise ValueError("filesystem entry limit exceeded")
+                path = Path(entry.path)
+                if entry.is_symlink() or getattr(path, "is_junction", lambda: False)():
+                    continue
+                if entry.is_dir(follow_symlinks=False):
+                    directories_seen += 1
+                    if directories_seen > MAX_DIRECTORIES:
+                        raise ValueError("directory limit exceeded")
+                    if entry.name not in (".git", "vendor", "node_modules"):
+                        pending.append(path)
+                elif path.suffix in (".java", ".go") or entry.name == "go.mod":
+                    yield path
 
-    for directory, names, files in os.walk(root, followlinks=False, onerror=fail):
-        names[:] = sorted(name for name in names
-                          if not (Path(directory) / name).is_symlink()
-                          and not getattr(Path(directory) / name, "is_junction", lambda: False)()
-                          and name not in (".git", "vendor", "node_modules"))
-        for name in sorted(files):
-            path = Path(directory) / name
-            if (path.suffix in (".java", ".go") or name == "go.mod") and not path.is_symlink():
-                yield path
 
-
-def strip_comments(text):
-    # Preserve quoted strings and line breaks while removing comments.
-    pattern = r'("(?:\\.|[^"\\])*"|\x27(?:\\.|[^\x27\\])*\x27|`[^`]*`)|//[^\n]*|/\*[\s\S]*?\*/'
-    return re.sub(pattern, lambda m: m.group(1) or re.sub(r"[^\n]", " ", m.group()), text)
+def mask_literals(text, keep_strings=False):
+    """Mask comments and optionally literals without changing offsets or lines."""
+    output = list(text)
+    i = 0
+    while i < len(text):
+        start = i
+        if text.startswith("//", i):
+            end = text.find("\n", i)
+            i = len(text) if end < 0 else end
+            mask = True
+        elif text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            if end < 0:
+                raise ValueError("unterminated block comment")
+            i = end + 2
+            mask = True
+        elif text.startswith('"""', i):
+            i += 3
+            while i < len(text) and not text.startswith('"""', i):
+                i += 2 if text[i] == "\\" else 1
+            if i >= len(text):
+                raise ValueError("unterminated text block")
+            i += 3
+            mask = not keep_strings
+        elif text[i] in ('"', "'", "`"):
+            quote = text[i]
+            i += 1
+            while i < len(text) and text[i] != quote:
+                i += 2 if text[i] == "\\" and quote != "`" else 1
+            if i >= len(text):
+                raise ValueError("unterminated literal")
+            i += 1
+            mask = not keep_strings
+        else:
+            i += 1
+            continue
+        if mask:
+            for j in range(start, i):
+                if text[j] not in "\r\n":
+                    output[j] = " "
+    return "".join(output)
 
 
 def cycles(nodes, edges):
@@ -118,7 +166,7 @@ def analyze(root):
         raise ValueError("total input size limit exceeded")
     for path in files:
         if path.name == "go.mod":
-            match = MODULE.search(strip_comments(read_file(path)))
+            match = MODULE.search(mask_literals(read_file(path)))
             if match:
                 if match.group(1) in modules.values():
                     raise ValueError(f"duplicate Go module path: {match.group(1)}")
@@ -130,7 +178,8 @@ def analyze(root):
     for path in files:
         if path.name == "go.mod":
             continue
-        content = strip_comments(read_file(path))
+        original = read_file(path)
+        content = mask_literals(original)
         relative = path.relative_to(root).as_posix()
         if path.suffix == ".java":
             match = JAVA_PACKAGE.search(content)
@@ -150,10 +199,12 @@ def analyze(root):
             suffix = path.parent.relative_to(module_dir).as_posix()
             node = "go:" + module + ("/" + suffix if suffix != "." else "")
             imports = []
-            matches = list(GO_IMPORTS.finditer(content))
-            if len(re.findall(r"(?m)^\s*import\b", content)) != len(matches):
-                raise ValueError(f"unsupported Go import syntax: {relative}")
-            for m in matches:
+            import_text = mask_literals(original, keep_strings=True)
+            declarations = re.finditer(r"(?m)^[ \t]*import\b", content)
+            for declaration in declarations:
+                m = GO_IMPORTS.match(import_text, declaration.start())
+                if m is None:
+                    raise ValueError(f"unsupported Go import syntax: {relative}")
                 if m.group(1) is None:
                     imports.append(m.group(2))
                 else:

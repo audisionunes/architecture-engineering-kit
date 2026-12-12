@@ -26,3 +26,9 @@ Registre cada exceção em um ADR ou em uma decisão vinculada. Inclua escopo, e
 Na raiz de cada componente, execute os testes documentados. Use `./mvnw test` ou `./gradlew test` para Java e `go test ./...` para Go. Inspecione a direção das dependências pelos imports e pela configuração de build. Depois, execute um fluxo representativo com dados sintéticos e sem credenciais de serviços hospedados. Inclua o preparo das dependências e os pré-requisitos de rede nos passos de reprodução.
 
 Aplique essas verificações à medida que os componentes Java e Go forem introduzidos. O sucesso dos testes unitários, por si só, é insuficiente para confirmar a direção das dependências ou a cobertura da execução local.
+
+## Decisões e contrapartidas arquiteturais
+
+As três leis dos autores nos capítulos 1 e 27 orientam esta prática. Toda escolha tem contrapartidas, portanto investigue custos ausentes e reavalie decisões quando as condições mudarem. Registre por que a decisão atende ao contexto de negócio e examine o conjunto de alternativas viáveis, incluindo opções intermediárias. Separe fatos, premissas e incógnitas. Estilos arquiteturais exigem justificativa contextual.
+
+Consulte a [base de conhecimento](../knowledge/pt-BR/chapter-coverage.md).

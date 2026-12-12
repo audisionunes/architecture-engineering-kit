@@ -63,3 +63,5 @@ Architecture Metrics fornece contagens iniciais de acoplamento observado e insta
 A skill de análise de modularidade avalia estruturas existentes e propostas com base em evidências. Consulte [uso e limites](../../skills/modularity-analysis/README.pt-BR.md).
 
 A análise de problemas de design oferece triagem baseada em evidências com fixtures sintéticas Java e Go. Consulte [uso e limites](../../skills/design-smell-analysis/README.pt-BR.md).
+
+A skill de refatoração arquitetural fornece planejamento para melhorias delimitadas e aprovadas. Consulte [uso e limites](../../skills/architectural-refactoring/README.pt-BR.md).

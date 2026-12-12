@@ -41,3 +41,5 @@ The section headings above were located in extracted text within their respectiv
 Modularity Analysis (#36) applies chapter 3 as a review guide. Its synthetic scorer validates labeled scenario output, not model effectiveness.
 
 Design Smell Analysis (#37) uses chapter 3 modularity concepts. Its smell taxonomy and evaluation are AEK heuristics; model effectiveness is unmeasured.
+
+Architectural Refactoring (#38) applies modularity, component and fitness-function concepts to proposed plans. Its approval and rollback workflow is an AEK engineering choice, with model effectiveness unmeasured.

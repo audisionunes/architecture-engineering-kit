@@ -61,3 +61,5 @@ A [base de conhecimento](../knowledge/pt-BR/chapter-coverage.md) relaciona conce
 Architecture Metrics fornece contagens iniciais de acoplamento observado e instabilidade por pacote a partir do analisador de dependências. Métricas de tipos e componentes permanecem indisponíveis. Consulte o [guia de métricas](../../plugins/architecture-metrics/README.pt-BR.md).
 
 A skill de análise de modularidade avalia estruturas existentes e propostas com base em evidências. Consulte [uso e limites](../../skills/modularity-analysis/README.pt-BR.md).
+
+A análise de problemas de design oferece triagem baseada em evidências com fixtures sintéticas Java e Go. Consulte [uso e limites](../../skills/design-smell-analysis/README.pt-BR.md).

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "java-good",
+    "scope": "examples/java-good",
+    "status": "keep",
+    "category": "none",
+    "evidence": [
+      "J1"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "java-bad",
+    "scope": "examples/java-bad",
+    "status": "investigate",
+    "category": "concentration",
+    "evidence": [
+      "J2",
+      "J3"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "go-good",
+    "scope": "examples/go-good",
+    "status": "keep",
+    "category": "none",
+    "evidence": [
+      "G1"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "go-bad",
+    "scope": "examples/go-bad",
+    "status": "investigate",
+    "category": "concentration",
+    "evidence": [
+      "G2",
+      "G3"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "java-history",
+    "scope": "examples/java-bad",
+    "status": "defer",
+    "category": "shotgun-hypothesis",
+    "evidence": [
+      "H1"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "go-greenfield",
+    "scope": "examples/go-good",
+    "status": "defer",
+    "category": "none",
+    "evidence": [
+      "P1"
+    ],
+    "history": "unavailable"
+  }
+]

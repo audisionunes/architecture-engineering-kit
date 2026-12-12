@@ -31,3 +31,5 @@ jobs:
         run: python3 skills/modularity-analysis/evaluations/evaluate.py --self-test
       - name: Verify modularity evidence consistency
         run: python3 -m unittest discover -s skills/modularity-analysis -p 'test_*.py'
+      - name: Verify design smell scenarios and scorer
+        run: python3 skills/design-smell-analysis/evaluations/evaluate.py --self-test

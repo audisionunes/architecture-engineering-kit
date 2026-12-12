@@ -85,5 +85,6 @@ escopo ausente resultam em evidência incompleta, e continuam valendo as
 limitações do analisador e de construções não suportadas. O gate Go não prova
 comportamento em execução ou completude semântica. O sucesso das fixtures Java
 tampouco comprova a arquitetura do projeto. Consulte a documentação dos
-harnesses e do analisador. Não há baseline/ratchet ou avaliação genérica de
-políticas Java.
+harnesses e do analisador. Para comparar baselines, veja o
+[fitness harness](../architecture-fitness/README.pt-BR.md). Não há avaliação
+genérica de políticas Java.

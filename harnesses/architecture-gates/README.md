@@ -88,4 +88,5 @@ scope produce incomplete evidence, and unsupported constructs and analyzer
 limits remain applicable. The Go gate cannot establish runtime behavior or
 semantic completeness. Java fixture success likewise does not prove a target's
 architecture. See the linked harness and analyzer documentation before relying
-on results. No baseline/ratchet or generic Java policy evaluation is provided.
+on results. For baseline comparisons see the [fitness harness](../architecture-fitness/README.md).
+No generic Java policy evaluation is provided.

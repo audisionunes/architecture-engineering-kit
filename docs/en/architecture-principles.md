@@ -26,3 +26,9 @@ Record each exception in an ADR or a linked decision. Include its scope, evidenc
 From each component's root, run its documented tests. Use `./mvnw test` or `./gradlew test` for Java and `go test ./...` for Go. Inspect the dependency direction using source imports and build metadata, then exercise a representative workflow with synthetic input and no hosted credentials. Include dependency setup and any network prerequisites in the reproduction steps.
 
 These checks apply as Java and Go components land. Passing unit tests alone establishes neither dependency direction nor local execution coverage.
+
+## Architecture decisions and trade-offs
+
+The authors' three laws in chapters 1 and 27 inform the following practice. Every choice has trade-offs, so investigate missing costs and revisit decisions as conditions change. Record why the decision fits its business context, and examine the spectrum of feasible alternatives instead of limiting discussion to two extremes. Separate facts, assumptions and unknowns. Architecture styles require contextual justification.
+
+See the [knowledge foundation](../knowledge/en/chapter-coverage.md).

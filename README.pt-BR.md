@@ -6,6 +6,8 @@ Kit open source de engenharia arquitetural AI-Native para Java e Go.
 
 **Estado:** pré-alpha. As funcionalidades abaixo estão planejadas, ainda não entregues.
 
+**Aviso para uso corporativo:** O AEK é um toolkit de código aberto em pré-alfa, não um produto de segurança certificado nem uma fronteira de isolamento de agentes. Antes de utilizá-lo com repositórios ou informações corporativas, obtenha autorização da organização e revise a versão exata, os componentes executáveis, o ambiente de agentes, o modelo/provedor e os fluxos de dados. Utilize controles aprovados pela organização para isolamento, acesso à rede, autenticação, autorização e proteção de dados. Local-first não significa offline. Não exponha código proprietário, credenciais ou dados a serviços não autorizados. Se faltarem controles ou evidências exigidas, não prossiga. Não há garantia implícita de segurança ou conformidade. Consulte o [critério de segurança para adoção corporativa](docs/pt-BR/enterprise-adoption-security.md).
+
 | Camada | Finalidade |
 |---|---|
 | Skills | Raciocínio arquitetural baseado em evidências |

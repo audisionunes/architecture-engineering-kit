@@ -37,6 +37,8 @@ jobs:
         run: python3 skills/architectural-refactoring/evaluations/evaluate.py --self-test
       - name: Verify Go architecture boundary fixtures
         run: python3 -m unittest discover -s harnesses/go-architecture -p 'test_*.py'
+      - name: Verify architecture policy engine
+        run: python3 -m unittest discover -s harnesses/architecture-policy -p 'test_*.py'
   java-architecture:
     runs-on: ubuntu-latest
     timeout-minutes: 10

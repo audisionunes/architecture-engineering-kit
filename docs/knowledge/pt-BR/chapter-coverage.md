@@ -26,11 +26,11 @@ Mark Richards e Neal Ford, *Fundamentals of Software Architecture*, segunda edi�
 | 18. Microservices Architecture — Data Isolation | avaliar propriedade dos serviços | #10, #41 | Design, Assess | parcial | boundary fixtures |
 | 19. Choosing the Appropriate Architecture Style — Decision Criteria | comparar estilos | #8, #41 | Design | parcial | decision scenarios |
 | 20. Architectural Patterns — Communication | comparar padrões de integração | #11, #41 | Design, Assess | lacuna | contract scenarios |
-| 21. Architectural Decisions — The Last Responsible Moment | registrar e rever decisões | #8 | Design, Transform | existente | decision fixtures |
+| 21. Architectural Decisions — Architectural Decision Antipatterns | registrar e rever decisões | #8 | Design, Transform | existente | decision fixtures |
 | 22. Analyzing Architecture Risk — Risk Assessments | avaliar impacto e incerteza | #9 | Assess, Design | existente | risk fixtures |
 | 23. Diagramming Architecture — Diagramming | representar topologia verificada | #21 | Assess | planejado | deterministic diagram fixtures |
-| 24. Making Teams Effective — Making Teams Effective | alinhar colaboração e arquitetura | #41 | Design | lacuna | facilitated scenario |
-| 25. Negotiation and Leadership Skills — Negotiation and Leadership Skills | comunicar contrapartidas | gap | Design | lacuna | human-reviewed scenarios |
+| 24. Making Teams Effective — Collaboration | alinhar colaboração e arquitetura | #41 | Design | lacuna | facilitated scenario |
+| 25. Negotiation and Leadership Skills — Negotiation and Facilitation | comunicar contrapartidas | gap | Design | lacuna | human-reviewed scenarios |
 | 26. Architectural Intersections — Architecture and Implementation | relacionar arquitetura e implementação | #7, #40 | Assess, Transform | parcial | review and modernization fixtures |
 | 27. The Laws of Software Architecture, Revisited — First Law: Everything in Software Architecture Is a Trade-Off | reavaliar contrapartidas | #8 | Design, Assess, Transform | parcial | decision scenarios |
 

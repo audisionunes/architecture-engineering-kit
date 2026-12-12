@@ -16,7 +16,7 @@ existentes de revisão, modularidade, smells e refatoração quando pertinentes.
 Apresente candidatos limitados, fluxos afetados, restrições de negócio,
 pré-requisitos de verificação, estimativas de esforço/risco e alternativas de
 manter/adiar. Pontos fortes e recomendações sem mudança são válidos. A saída
-estruturada pode alimentar a futura priorização #45; não calcula ROI,
+estruturada pode alimentar a [priorização de melhorias](../architecture-improvement-roi/README.pt-BR.md); a avaliação não calcula ROI,
 pontuação universal nem executa modificações.
 
 O [exemplo de relatório](examples/go-report.json) mostra observações diretas

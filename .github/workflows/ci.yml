@@ -49,6 +49,8 @@ jobs:
         run: python3 skills/agentic-readiness/evaluations/evaluate.py --self-test
       - name: Verify agentic readiness report contract
         run: python3 -m unittest discover -s skills/agentic-readiness/evaluations -p 'test_*.py'
+      - name: Verify architecture improvement prioritization
+        run: python3 -m unittest discover -s skills/architecture-improvement-roi/evaluations -p 'test_*.py'
   java-architecture:
     runs-on: ubuntu-latest
     timeout-minutes: 10

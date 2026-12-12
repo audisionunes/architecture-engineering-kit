@@ -15,7 +15,7 @@ counterevidence and unknowns for each. Reuse existing review, modularity, smell
 and refactoring skills as relevant. Provide bounded candidates, workflows,
 business constraints, verification prerequisites, effort/risk estimates and
 keep/defer alternatives. Positive strengths and no-change recommendations are
-valid. The structured output is suitable for future #45 prioritization; it
+valid. The structured output can feed [improvement prioritization](../architecture-improvement-roi/README.md); readiness itself
 does not calculate ROI, a universal score or an automatic modification.
 
 The [example report](examples/go-report.json) shows direct source observations

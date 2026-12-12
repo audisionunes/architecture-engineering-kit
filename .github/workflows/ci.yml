@@ -25,3 +25,5 @@ jobs:
         run: python3 skills/domain-boundary-review/evaluations/evaluate.py --self-test
       - name: Verify dependency analyzer
         run: python3 -m unittest discover -s plugins/dependency-analyzer -p 'test_*.py'
+      - name: Verify architecture metrics
+        run: python3 -m unittest discover -s plugins/architecture-metrics -p 'test_*.py'

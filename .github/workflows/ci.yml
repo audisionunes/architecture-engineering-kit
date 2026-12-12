@@ -39,6 +39,8 @@ jobs:
         run: python3 -m unittest discover -s harnesses/go-architecture -p 'test_*.py'
       - name: Verify architecture policy engine
         run: python3 -m unittest discover -s harnesses/architecture-policy -p 'test_*.py'
+      - name: Verify architecture quality gate outcomes
+        run: python3 -m unittest discover -s harnesses/architecture-gates -p 'test_*.py'
   java-architecture:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -52,3 +54,9 @@ jobs:
           export PATH="$JAVA_HOME/bin:$PATH"
           java -version
           mvn -B -ntp -f harnesses/java-architecture/pom.xml clean test
+
+      - name: Verify Java violation blocks the gate
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          python3 harnesses/architecture-gates/verify_java_probe.py

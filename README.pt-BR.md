@@ -16,7 +16,7 @@ O AEK é a base de engenharia de uma estratégia mais ampla de engenharia agenti
 |---|---|
 | Skills | Raciocínio arquitetural baseado em evidências |
 | Plugins | Ferramentas de inspeção de dependências, decisões e topologia |
-| Harnesses | Validações determinísticas e avaliações reproduzíveis de agentes |
+| [Harnesses](harnesses/architecture-gates/README.pt-BR.md) | Validações determinísticas e avaliações reproduzíveis de agentes |
 
 Consulte o [roadmap](docs/pt-BR/roadmap.md), o [guia de contribuição](docs/pt-BR/contributing.md) e a [política de segurança](docs/pt-BR/security.md). Veja os [princípios de arquitetura para Java e Go](docs/pt-BR/architecture-principles.md).
 

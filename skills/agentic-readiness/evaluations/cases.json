@@ -1,0 +1,58 @@
+[
+  {
+    "id": "java-reference",
+    "root": "reference-applications/java/src/main",
+    "artifact_status": "compatible_unverified",
+    "disposition": "investigate",
+    "boundary_status": "observed",
+    "counterevidence_path": "reference-applications/java/src/test/java/org/aek/reference/QuoteServiceTest.java",
+    "evidence_paths": [
+      "reference-applications/README.md",
+      "reference-applications/java/src/main/java/org/aek/reference/domain/QuoteService.java",
+      "reference-applications/java/src/test/java/org/aek/reference/QuoteServiceTest.java"
+    ]
+  },
+  {
+    "id": "go-reference",
+    "root": "reference-applications/go",
+    "artifact_status": "compatible_unverified",
+    "disposition": "investigate",
+    "boundary_status": "observed",
+    "counterevidence_path": "reference-applications/go/domain/quote_test.go",
+    "evidence_paths": [
+      "reference-applications/README.md",
+      "reference-applications/go/domain/quote.go",
+      "reference-applications/go/domain/quote_test.go"
+    ]
+  },
+  {
+    "id": "missing-inputs",
+    "root": "reference-applications/go",
+    "artifact_status": "missing",
+    "disposition": "defer",
+    "boundary_status": "unconfirmed",
+    "evidence_paths": []
+  },
+  {
+    "id": "incompatible-inputs",
+    "root": "reference-applications/go",
+    "artifact_status": "incompatible",
+    "disposition": "defer",
+    "boundary_status": "unconfirmed",
+    "evidence_paths": ["reference-applications/go/domain/quote.go"]
+  },
+  {
+    "id": "go-compliant-guardrails",
+    "root": "harnesses/go-architecture/fixtures/good",
+    "artifact_status": "compatible_unverified",
+    "disposition": "keep",
+    "boundary_status": "none",
+    "counterevidence_path": ".github/workflows/ci.yml",
+    "evidence_paths": [
+      "harnesses/go-architecture/fixtures/good/domain/order.go",
+      "harnesses/go-architecture/fixtures/good/infrastructure/store.go",
+      "harnesses/go-architecture/README.md",
+      ".github/workflows/ci.yml"
+    ]
+  }
+]

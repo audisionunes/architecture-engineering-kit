@@ -65,3 +65,5 @@ A skill de análise de modularidade avalia estruturas existentes e propostas com
 A análise de problemas de design oferece triagem baseada em evidências com fixtures sintéticas Java e Go. Consulte [uso e limites](../../skills/design-smell-analysis/README.pt-BR.md).
 
 A skill de refatoração arquitetural fornece planejamento para melhorias delimitadas e aprovadas. Consulte [uso e limites](../../skills/architectural-refactoring/README.pt-BR.md).
+
+A [avaliação inicial de prontidão para agentes](../../skills/agentic-readiness/README.pt-BR.md) usa evidências fornecidas e desconhecidos explícitos; o scorer verifica fixtures, não eficácia de modelos. Priorização por ROI e benchmarking permanecem separados.

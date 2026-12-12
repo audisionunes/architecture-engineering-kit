@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "scope": {
+    "root": "reference-applications/go",
+    "revision": "unknown",
+    "artifact_status": "missing",
+    "graph_identity": "unknown",
+    "metrics_identity": "unknown",
+    "business_purpose": "Produce synthetic quotes and receipts.",
+    "workflow": "Maintain quote calculation and receipt formatting.",
+    "constraints": ["Preserve quote amounts, receipt text and storage behavior."]
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "reference-applications/go/domain/quote.go",
+      "artifact": "source:unverified",
+      "scope": "reference-applications/go",
+      "fact": "The domain quote source imports the audit package."
+    },
+    {
+      "id": "E2",
+      "path": "reference-applications/README.md",
+      "artifact": "source:unverified",
+      "scope": "reference-applications",
+      "fact": "The fixture documents a domain-to-audit boundary constraint."
+    },
+    {
+      "id": "E3",
+      "path": "reference-applications/go/domain/quote_test.go",
+      "artifact": "source:unverified",
+      "scope": "reference-applications/go",
+      "fact": "A functional test source covers quotes and storage."
+    }
+  ],
+  "dimensions": {
+    "discoverability": {
+      "observation": "A fixture entry point and boundary description exist.",
+      "evidence_ids": ["E2"],
+      "interpretation": "A maintainer has a starting point within this scope.",
+      "counterevidence": [],
+      "confidence": "medium",
+      "unknowns": ["Other documentation and ownership were not inspected."],
+      "agent_performance": "unknown"
+    },
+    "modifiability": {
+      "observation": "The source imports the package forbidden by the fixture rule.",
+      "evidence_ids": ["E1", "E2"],
+      "interpretation": "Investigate the documented boundary before changing the quote workflow.",
+      "counterevidence": ["E3: Functional test source provides a potential verification starting point."],
+      "confidence": "medium",
+      "unknowns": ["Change history, independent revision and actual maintenance cost were not supplied."],
+      "agent_performance": "unknown"
+    },
+    "verifiability": {
+      "observation": "A test source exists.",
+      "evidence_ids": ["E3"],
+      "interpretation": "Tests may help verify an approved change.",
+      "counterevidence": [],
+      "confidence": "medium",
+      "unknowns": ["No test execution result was supplied."],
+      "agent_performance": "unknown"
+    },
+    "context_efficiency": {
+      "observation": "The fixture README identifies behavior and boundaries.",
+      "evidence_ids": ["E2"],
+      "interpretation": "It may help select task-relevant context.",
+      "counterevidence": [],
+      "confidence": "low",
+      "unknowns": ["No token or task-time measurements were supplied."],
+      "agent_performance": "unknown"
+    },
+    "guardrails": {
+      "observation": "A fixture-specific boundary is documented.",
+      "evidence_ids": ["E2"],
+      "interpretation": "The rule can guide verification if its enforcement is separately checked.",
+      "counterevidence": [],
+      "confidence": "medium",
+      "unknowns": ["No execution or host branch-protection evidence was supplied."],
+      "agent_performance": "unknown"
+    }
+  },
+  "findings": [
+    {
+      "id": "AR-QUOTE-BOUNDARY",
+      "dimension": "modifiability",
+      "classification": "observed",
+      "evidence_ids": ["E1", "E2"],
+      "candidate": "Review a bounded alternative to the documented dependency after approval.",
+      "workflow": "Quote calculation and receipt maintenance.",
+      "business_constraint": "Preserve prices, receipt text and stored quote behavior.",
+      "verification": "Obtain compatible graph and metric evidence, then run approved functional and policy checks.",
+      "effort": "unknown",
+      "risk": "unknown"
+    }
+  ],
+  "strengths": ["Functional test source and documented business rules are available in scope."],
+  "limitations": ["Graph, metrics, test execution and independently verified revision were not supplied; no agent outcomes were measured."],
+  "alternatives": {
+    "keep": "Keep current behavior while gathering missing evidence.",
+    "defer": "Defer modification until approval and verification prerequisites are satisfied."
+  },
+  "disposition": "investigate",
+  "boundary_status": "observed"
+}

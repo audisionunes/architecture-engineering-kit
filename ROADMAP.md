@@ -65,3 +65,5 @@ Modularity Analysis provides an evidence-based review skill for existing and pro
 Design Smell Analysis provides evidence-based screening with synthetic Java and Go fixtures. See [usage and limitations](skills/design-smell-analysis/README.md).
 
 Architectural Refactoring provides a planning-only skill for bounded, approved improvements. See [usage and limits](skills/architectural-refactoring/README.md).
+
+The initial [Agentic Readiness Assessment](skills/agentic-readiness/README.md) uses supplied evidence and explicit unknowns; its scorer checks fixtures, not model effectiveness. ROI prioritization and benchmarking remain separate.

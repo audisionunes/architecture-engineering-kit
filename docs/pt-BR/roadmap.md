@@ -13,3 +13,5 @@ Marcos planejados, sem compromisso de datas.
 | v1.0.0 | Agentes, revisão de PR, exemplos e distribuição | Exemplos ponta a ponta e checklist de release |
 
 Acompanhe as [issues](https://github.com/audisionunes/architecture-engineering-kit/issues).
+
+A evolução contempla Design, Assess, Transform e Govern. [AEK-031](https://github.com/audisionunes/architecture-engineering-kit/issues/41) trata do fluxo de design e [AEK-030](https://github.com/audisionunes/architecture-engineering-kit/issues/40), da modernização. Os cenários de aceitação do produto estão planejados.

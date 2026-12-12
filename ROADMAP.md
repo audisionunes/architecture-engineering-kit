@@ -63,3 +63,5 @@ Architecture Metrics provides initial observed package coupling counts and insta
 Modularity Analysis provides an evidence-based review skill for existing and proposed structures. See [usage and limits](skills/modularity-analysis/README.md).
 
 Design Smell Analysis provides evidence-based screening with synthetic Java and Go fixtures. See [usage and limitations](skills/design-smell-analysis/README.md).
+
+Architectural Refactoring provides a planning-only skill for bounded, approved improvements. See [usage and limits](skills/architectural-refactoring/README.md).

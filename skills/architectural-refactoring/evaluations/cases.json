@@ -1,0 +1,66 @@
+[
+  {
+    "id": "java-cycle",
+    "scope": "examples/java",
+    "evidence": [
+      "J1",
+      "J2",
+      "J3"
+    ],
+    "action": "local",
+    "baseline": "measured",
+    "comparison": "unavailable",
+    "test_status": "missing"
+  },
+  {
+    "id": "go-concentration",
+    "scope": "examples/go",
+    "evidence": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "action": "local",
+    "baseline": "measured",
+    "comparison": "unavailable",
+    "test_status": "missing"
+  },
+  {
+    "id": "keep",
+    "scope": "examples/go",
+    "evidence": [
+      "K1",
+      "K2",
+      "K3"
+    ],
+    "action": "keep",
+    "baseline": "observed",
+    "comparison": "unavailable",
+    "test_status": "existing"
+  },
+  {
+    "id": "incompatible",
+    "scope": "examples/java",
+    "evidence": [
+      "M1",
+      "M2"
+    ],
+    "action": "defer",
+    "baseline": "observed",
+    "comparison": "unavailable",
+    "test_status": "unknown"
+  },
+  {
+    "id": "greenfield",
+    "scope": "examples/java",
+    "evidence": [
+      "P1",
+      "P2",
+      "P3"
+    ],
+    "action": "defer",
+    "baseline": "proposed",
+    "comparison": "unavailable",
+    "test_status": "unknown"
+  }
+]

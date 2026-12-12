@@ -1,0 +1,44 @@
+[
+  {
+    "id": "java-good",
+    "path": "examples/java/good/OrderSettlement.java",
+    "rule": "DBR-1",
+    "anchor": "billing.settleInvoice(invoiceId);",
+    "expected": []
+  },
+  {
+    "id": "java-bad",
+    "path": "examples/java/bad/OrderSettlement.java",
+    "rule": "DBR-1",
+    "anchor": "UPDATE billing.invoices",
+    "expected": [
+      {
+        "category": "data-ownership",
+        "rule": "DBR-1",
+        "path": "examples/java/bad/OrderSettlement.java",
+        "line": 9
+      }
+    ]
+  },
+  {
+    "id": "go-good",
+    "path": "examples/golang/good/availability.go",
+    "rule": "DBR-2",
+    "anchor": "return inventory.AvailableToPromise",
+    "expected": []
+  },
+  {
+    "id": "go-bad",
+    "path": "examples/golang/bad/availability.go",
+    "rule": "DBR-2",
+    "anchor": "SELECT on_hand FROM inventory.stock",
+    "expected": [
+      {
+        "category": "data-ownership",
+        "rule": "DBR-2",
+        "path": "examples/golang/bad/availability.go",
+        "line": 11
+      }
+    ]
+  }
+]

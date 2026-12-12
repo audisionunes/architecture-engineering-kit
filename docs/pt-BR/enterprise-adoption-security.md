@@ -4,6 +4,12 @@
 
 **Estado: bloqueado.** Este documento descreve requisitos e evidências para revisão independente. Atualmente o AEK fornece instruções para skills e scripts locais de avaliação, sem um ambiente de execução de agentes que imponha os controles abaixo. Não inicie piloto corporativo até a organização verificar os controles no agente, plataforma e provedor efetivos e aprovar explicitamente o piloto. Execução local não garante operação offline nem impede que provedores e integrações recebam código.
 
+## Responsabilidade e integração
+
+Para planejamento, considere disponível uma plataforma de segurança aprovada pela organização. Essa premissa não comprova uma implantação específica. Integre os controles aprovados de isolamento, segurança de rede, autenticação, autorização e proteção de dados. O AEK não precisa substituir essas plataformas. Registre versões, pré-requisitos de integração, restrições configuradas, verificação independente e lacunas do piloto efetivo.
+
+O AEK continua responsável pela integridade e revisão de suas skills, scripts, dependências e distribuição, pelos padrões seguros e pelas avaliações sintéticas pertinentes. A organização continua responsável pela aprovação e pelos controles que opera. Mantenha a issue #53 aberta até que as evidências e os critérios aplicáveis sejam atendidos.
+
 ## Escopo e modelo de ameaças
 
 Trate repositório alvo, pull requests, arquivos, texto de skills, saída de modelos e ferramentas e artefatos de terceiros como dados não confiáveis. Revise as ameaças para cada implantação.

@@ -39,3 +39,5 @@ P0 concentrates on chapters 3–6 and 8. Chapters 2, 19, 21 and 27 support decis
 The section headings above were located in extracted text within their respective chapters. Extraction can omit or distort characters, and this check does not replace a full content review. See the [backlog proposals](backlog-proposals.md).
 
 Modularity Analysis (#36) applies chapter 3 as a review guide. Its synthetic scorer validates labeled scenario output, not model effectiveness.
+
+Design Smell Analysis (#37) uses chapter 3 modularity concepts. Its smell taxonomy and evaluation are AEK heuristics; model effectiveness is unmeasured.

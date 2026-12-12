@@ -1,0 +1,164 @@
+[
+  {
+    "id": "java-good",
+    "scope": "examples/java-good",
+    "status": "keep",
+    "category": "none",
+    "evidence": [
+      "J1"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "java-bad",
+    "scope": "examples/java-bad",
+    "status": "investigate",
+    "category": "concentration",
+    "evidence": [
+      "J2",
+      "J3"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "go-good",
+    "scope": "examples/go-good",
+    "status": "keep",
+    "category": "none",
+    "evidence": [
+      "G1"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "go-bad",
+    "scope": "examples/go-bad",
+    "status": "investigate",
+    "category": "concentration",
+    "evidence": [
+      "G2",
+      "G3"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "java-history",
+    "scope": "examples/java-bad",
+    "status": "defer",
+    "category": "shotgun-hypothesis",
+    "evidence": [
+      "H1"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "go-greenfield",
+    "scope": "examples/go-good",
+    "status": "defer",
+    "category": "none",
+    "evidence": [
+      "P1"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "java-envy-positive",
+    "scope": "examples/java-envy-positive",
+    "status": "investigate",
+    "category": "feature-envy",
+    "evidence": [
+      "E1"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "java-envy-negative",
+    "scope": "examples/java-envy-negative",
+    "status": "keep",
+    "category": "none",
+    "evidence": [
+      "E2"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "go-shotgun-positive",
+    "scope": "examples/go-shotgun-positive",
+    "status": "investigate",
+    "category": "shotgun-surgery",
+    "evidence": [
+      "S1"
+    ],
+    "history": "available"
+  },
+  {
+    "id": "go-shotgun-negative",
+    "scope": "examples/go-shotgun-negative",
+    "status": "keep",
+    "category": "none",
+    "evidence": [
+      "S2"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "java-long-positive",
+    "scope": "examples/java-long-positive",
+    "status": "investigate",
+    "category": "long-method",
+    "evidence": [
+      "L1"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "java-long-negative",
+    "scope": "examples/java-long-negative",
+    "status": "keep",
+    "category": "none",
+    "evidence": [
+      "L2"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "go-abstraction-positive",
+    "scope": "examples/go-abstraction-positive",
+    "status": "investigate",
+    "category": "inappropriate-abstraction",
+    "evidence": [
+      "A1"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "go-abstraction-negative",
+    "scope": "examples/go-abstraction-negative",
+    "status": "keep",
+    "category": "none",
+    "evidence": [
+      "A2"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "java-solid-positive",
+    "scope": "examples/java-solid-positive",
+    "status": "investigate",
+    "category": "solid-concern",
+    "evidence": [
+      "O1"
+    ],
+    "history": "unavailable"
+  },
+  {
+    "id": "java-solid-negative",
+    "scope": "examples/java-solid-negative",
+    "status": "keep",
+    "category": "none",
+    "evidence": [
+      "O2"
+    ],
+    "history": "unavailable"
+  }
+]

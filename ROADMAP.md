@@ -55,3 +55,5 @@ Use **(impact × frequency × confidence) / effort** as a decision aid. Use tran
 P2 covers advanced styles, distributed patterns, quanta, data topologies, cloud architecture and advanced risk analysis. Promote one when a concrete use case or dependency requires it. P3 covers leadership, negotiation, advanced team topology and career development, deferred until they address an immediate product need. Existing risk and boundary skills remain available.
 
 This prioritization is AEK product strategy. It draws on the second edition's chapters 3–6 and 8 for modularity, characteristics, measurement and components, and chapters 2, 19, 21 and 27 for thinking, style choice, decisions and trade-offs. It does not attribute the priority ordering or quantitative claims to the authors. Existing skill evaluations test synthetic cases; model effectiveness and productivity remain unmeasured until experiments are recorded.
+
+The [knowledge foundation](docs/knowledge/en/chapter-coverage.md) maps book concepts to capabilities and planned evaluation. See the [implementation gaps](docs/knowledge/en/gaps.md) and [style prompts](docs/knowledge/en/styles.md).

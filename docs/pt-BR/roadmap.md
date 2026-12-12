@@ -59,3 +59,5 @@ Esta priorização é uma estratégia do AEK. Utiliza os capítulos 3–6 e 8 da
 A [base de conhecimento](../knowledge/pt-BR/chapter-coverage.md) relaciona conceitos a capacidades e avaliações planejadas. Consulte as [lacunas](../knowledge/pt-BR/gaps.md) e as [perguntas sobre estilos](../knowledge/pt-BR/styles.md).
 
 Architecture Metrics fornece contagens iniciais de acoplamento observado e instabilidade por pacote a partir do analisador de dependências. Métricas de tipos e componentes permanecem indisponíveis. Consulte o [guia de métricas](../../plugins/architecture-metrics/README.pt-BR.md).
+
+A skill de análise de modularidade avalia estruturas existentes e propostas com base em evidências. Consulte [uso e limites](../../skills/modularity-analysis/README.pt-BR.md).

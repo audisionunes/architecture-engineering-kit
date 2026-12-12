@@ -4,10 +4,15 @@ import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.lang.ArchRule;
 import com.tngtech.archunit.lang.EvaluationResult;
+import com.tngtech.archunit.library.dependencies.Slices;
 import org.junit.jupiter.api.Test;
+
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -19,8 +24,15 @@ class ArchitectureRulesTest {
     @Test
     void compliantDomainAndCycleRulesPass() {
         JavaClasses classes = new ClassFileImporter().importPackages("org.aek.fixture.good");
+        String slicePattern = "org.aek.fixture.good.(*)..";
+        assertEquals(Set.of("org.aek.fixture.good.domain.Order",
+                            "org.aek.fixture.good.infrastructure.Store"),
+                classes.stream().map(javaClass -> javaClass.getName()).collect(Collectors.toSet()));
+        assertEquals(Set.of("domain", "infrastructure"),
+                Slices.matching(slicePattern).transform(classes).stream()
+                        .map(slice -> slice.getNamePart(1)).collect(Collectors.toSet()));
         assertFalse(DOMAIN_RULE.evaluate(classes).hasViolation());
-        assertFalse(slices().matching("org.aek.fixture.good.(*)..").should()
+        assertFalse(slices().matching(slicePattern).should()
                 .beFreeOfCycles().evaluate(classes).hasViolation());
     }
 

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "DOMAIN-001",
+      "kind": "go-import-boundary",
+      "language": "go",
+      "source": "example.org/bad/domain",
+      "forbidden": "example.org/bad/infrastructure"
+    }
+  ],
+  "exceptions": []
+}

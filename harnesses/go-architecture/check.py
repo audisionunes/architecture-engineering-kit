@@ -68,7 +68,7 @@ def check(graph, rule_id, source, forbidden):
             "limitations": ["Lexical observations only; the graph is not a compiler-resolved or complete build."]}
 
 
-def read_graph(path):
+def read_graph(path, *, object_pairs_hook=None):
     before = path.lstat()
     if not stat.S_ISREG(before.st_mode):
         raise ValueError("graph must be a regular file")
@@ -81,7 +81,7 @@ def read_graph(path):
         raw = source.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
         raise ValueError("graph exceeds size limit")
-    return json.loads(raw)
+    return json.loads(raw, object_pairs_hook=object_pairs_hook)
 
 
 def main():

@@ -35,7 +35,7 @@ Uma exceção opcional identifica um achado exato, sem padrão:
  "owner":"team","approval":"review-123","expires":"2026-12-31"}
 ```
 
-Todos os campos são obrigatórios. IDs e identidades são únicos, a regra deve existir e os pacotes exatos devem pertencer ao escopo. Curingas, exceções amplas e duplicadas são rejeitados. Justificativa, responsável e aprovação são referências fornecidas pelo usuário, sem comprovar autorização. A data obrigatória `--date YYYY-MM-DD` torna a expiração reproduzível. A exceção vale até a data de expiração inclusive. A saída informa `applied`, `expired` ou `unmatched`. Exceções expiradas não suprimem achados. A organização deve verificar as aprovações separadamente.
+Todos os campos são obrigatórios. IDs e identidades são únicos, a regra deve existir e os pacotes exatos devem pertencer ao escopo. Curingas, exceções amplas e duplicadas são rejeitados. Justificativa, responsável e aprovação são referências fornecidas pelo usuário, sem comprovar autorização. A data obrigatória `--date YYYY-MM-DD` torna a expiração reproduzível. Para aplicação obrigatória, obtenha a data de um relógio confiável do CI em workflow protegido, usando um fuso acordado como UTC; não aceite data controlada por contribuidor. A exceção vale até a data de expiração inclusive. A saída informa `applied`, `expired` ou `unmatched`. Exceções expiradas não suprimem achados. A organização deve verificar as aprovações separadamente.
 
 ## Resultados e precedência
 

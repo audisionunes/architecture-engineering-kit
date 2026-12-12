@@ -113,6 +113,30 @@ class PolicyTest(unittest.TestCase):
             run = subprocess.run(command, capture_output=True, text=True, check=False)
             self.assertEqual((run.returncode, run.stdout), (2, ""))
 
+    def test_cli_rejects_duplicate_keys_at_any_depth(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            policy_file, graph_file = root / "policy.json", root / "graph.json"
+            command = [sys.executable, str(Path(__file__).with_name("engine.py")),
+                       "--policy", str(policy_file), "--graph", str(graph_file), "--date", "2026-12-12"]
+            valid_policy = {**policy(), "exceptions": [exception()]}
+            cases = [
+                ("policy", json.dumps(valid_policy).replace('"id": "DOMAIN-001"', '"id": "OTHER", "id": "DOMAIN-001"')),
+                ("policy", json.dumps(valid_policy).replace('"expires": "2026-12-31"', '"expires": "2025-01-01", "expires": "2026-12-31"')),
+                ("graph", json.dumps(self.graph).replace('"schema_version": 1', '"schema_version": 2, "schema_version": 1')),
+            ]
+            for kind, content in cases:
+                with self.subTest(kind=kind, content=content):
+                    original = json.dumps(valid_policy if kind == "policy" else self.graph)
+                    self.assertNotEqual(content, original, "duplicate-key fixture was not constructed")
+                    policy_file.write_text(json.dumps(valid_policy), encoding="utf-8")
+                    graph_file.write_text(json.dumps(self.graph), encoding="utf-8")
+                    (policy_file if kind == "policy" else graph_file).write_text(content, encoding="utf-8")
+                    run = subprocess.run(command, capture_output=True, text=True, check=False)
+                    self.assertEqual(run.returncode, 2)
+                    self.assertEqual(run.stdout, "")
+                    self.assertIn("duplicate", run.stderr.lower())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -35,7 +35,7 @@ An optional exception is an exact finding identity, not a pattern:
  "owner":"team","approval":"review-123","expires":"2026-12-31"}
 ```
 
-All fields are required. IDs and identities must be unique, the rule must exist and both exact packages must lie within that rule's scope. Wildcards, broad exceptions and duplicate findings are rejected. Rationale, owner and approval are nonempty references supplied by the caller; they do not prove authorization. The required `--date YYYY-MM-DD` makes expiry reproducible. An exception is valid through its expiry date. The output reports each as `applied`, `expired` or `unmatched`. Expired exceptions never suppress findings. Organizations must verify approval records separately.
+All fields are required. IDs and identities must be unique, the rule must exist and both exact packages must lie within that rule's scope. Wildcards, broad exceptions and duplicate findings are rejected. Rationale, owner and approval are nonempty references supplied by the caller; they do not prove authorization. The required `--date YYYY-MM-DD` makes expiry reproducible. For enforcement, derive this date from a trusted CI clock in a protected workflow using an agreed timezone such as UTC; do not accept a contributor-controlled date. An exception is valid through its expiry date. The output reports each as `applied`, `expired` or `unmatched`. Expired exceptions never suppress findings. Organizations must verify approval records separately.
 
 ## Results and failure precedence
 

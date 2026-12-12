@@ -16,6 +16,15 @@ MAX_RULES = 100
 MAX_EXCEPTIONS = 10000
 
 
+def reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
 def exact_object(value, keys, label):
     if not isinstance(value, dict) or set(value) != set(keys):
         raise ValueError(f"invalid {label} fields")
@@ -141,7 +150,8 @@ def main():
     parser.add_argument("--date", required=True, help="explicit evaluation date, YYYY-MM-DD")
     args = parser.parse_args()
     try:
-        result = evaluate(GO.read_graph(args.policy), GO.read_graph(args.graph), args.date)
+        result = evaluate(GO.read_graph(args.policy, object_pairs_hook=reject_duplicate_keys),
+                          GO.read_graph(args.graph, object_pairs_hook=reject_duplicate_keys), args.date)
     except (OSError, UnicodeError, ValueError, TypeError, RecursionError) as error:
         print(str(error), file=sys.stderr)
         return 2

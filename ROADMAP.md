@@ -68,4 +68,6 @@ Architectural Refactoring provides a planning-only skill for bounded, approved i
 
 The initial [Agentic Readiness Assessment](skills/agentic-readiness/README.md) uses supplied evidence and explicit unknowns; its scorer checks fixtures, not model effectiveness. The initial [improvement prioritization](skills/architecture-improvement-roi/README.md) uses supplied ordinal estimates and explicit constraints; it does not measure financial ROI. Benchmarking remains separate.
 
-The initial [Architecture Design Workflow](skills/architecture-design-workflow/README.md) integrates characteristics and component design, with explicitly approved synthetic scaffolds. The modernization workflow remains separate and planned.
+The initial [Architecture Design Workflow](skills/architecture-design-workflow/README.md) integrates characteristics and component design, with explicitly approved synthetic scaffolds. The modernization workflow remains a separate capability.
+
+The initial [Architecture Modernization Workflow](skills/architecture-modernization-workflow/README.md) composes read-only evidence and approved synthetic before/after checks. Production execution and model effectiveness remain separately controlled and unproven.

@@ -1,0 +1,6 @@
+{
+  "rule_id": "QUOTE-BOUNDARY",
+  "source": "go:example.org/aek/reference-go/domain",
+  "target": "go:example.org/aek/reference-go/audit",
+  "evidence": ["domain/quote.go"]
+}

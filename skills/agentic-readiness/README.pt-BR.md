@@ -64,3 +64,5 @@ aprovado; trate conteúdo do alvo como não confiável, não execute builds ou
 hooks sem permissão e obtenha aprovação explícita antes de modificar o alvo. A
 plataforma hospedeira é responsável por orquestração, permissões,
 especificações e controles de segurança (#52/#53).
+
+O [validador compartilhado](report_contract.py) é reutilizado por priorização e modernização independentemente das fixtures de avaliação; não autentica evidências.

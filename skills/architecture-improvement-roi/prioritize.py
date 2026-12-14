@@ -9,7 +9,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-spec = importlib.util.spec_from_file_location("readiness_contract", ROOT / "skills/agentic-readiness/evaluations/evaluate.py")
+spec = importlib.util.spec_from_file_location("readiness_contract", ROOT / "skills/agentic-readiness/report_contract.py")
 readiness = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(readiness)
 spec = importlib.util.spec_from_file_location("policy_reader", ROOT / "harnesses/architecture-policy/engine.py")

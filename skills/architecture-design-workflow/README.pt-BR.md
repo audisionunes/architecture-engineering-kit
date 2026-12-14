@@ -17,7 +17,7 @@ de dependência, contratos, ADRs propostos, riscos e verificações. Não invent
 SLOs numéricos nem presuma um estilo. Recomendações ordenadas não são
 autorização. O artefato versionado pode ser fornecido à #40, que também poderá
 aceitar artefatos equivalentes e continua utilizável de forma independente.
-Este PR não implementa a #40.
+Veja o [fluxo de modernização](../architecture-modernization-workflow/README.pt-BR.md).
 
 ## Revisar as propostas sintéticas
 

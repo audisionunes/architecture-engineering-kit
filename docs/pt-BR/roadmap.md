@@ -66,4 +66,4 @@ A análise de problemas de design oferece triagem baseada em evidências com fix
 
 A skill de refatoração arquitetural fornece planejamento para melhorias delimitadas e aprovadas. Consulte [uso e limites](../../skills/architectural-refactoring/README.pt-BR.md).
 
-A [avaliação inicial de prontidão para agentes](../../skills/agentic-readiness/README.pt-BR.md) usa evidências fornecidas e desconhecidos explícitos; o scorer verifica fixtures, não eficácia de modelos. Priorização por ROI e benchmarking permanecem separados.
+A [avaliação inicial de prontidão para agentes](../../skills/agentic-readiness/README.pt-BR.md) usa evidências fornecidas e desconhecidos explícitos; o scorer verifica fixtures, não eficácia de modelos. A [priorização inicial de melhorias](../../skills/architecture-improvement-roi/README.pt-BR.md) usa estimativas ordinais fornecidas e restrições explícitas; não mede ROI financeiro. O benchmarking permanece separado.

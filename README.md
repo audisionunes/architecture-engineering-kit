@@ -18,7 +18,7 @@ AEK is the engineering foundation of a broader product-oriented agentic engineer
 | Plugins | Tools for inspecting dependencies, decisions and topology |
 | [Harnesses](harnesses/architecture-gates/README.md) | Deterministic architecture checks and reproducible agent evaluations |
 
-Explore the [synthetic reference applications](reference-applications/README.md) and the [agentic readiness assessment](skills/agentic-readiness/README.md).
+Explore the [synthetic reference applications](reference-applications/README.md), the [agentic readiness assessment](skills/agentic-readiness/README.md) and [improvement prioritization](skills/architecture-improvement-roi/README.md).
 
 Start with the [roadmap](ROADMAP.md) and [contribution guide](CONTRIBUTING.md). See the [Java and Go architecture principles](docs/en/architecture-principles.md). Report vulnerabilities privately according to [SECURITY.md](SECURITY.md).
 

@@ -66,4 +66,4 @@ Design Smell Analysis provides evidence-based screening with synthetic Java and 
 
 Architectural Refactoring provides a planning-only skill for bounded, approved improvements. See [usage and limits](skills/architectural-refactoring/README.md).
 
-The initial [Agentic Readiness Assessment](skills/agentic-readiness/README.md) uses supplied evidence and explicit unknowns; its scorer checks fixtures, not model effectiveness. ROI prioritization and benchmarking remain separate.
+The initial [Agentic Readiness Assessment](skills/agentic-readiness/README.md) uses supplied evidence and explicit unknowns; its scorer checks fixtures, not model effectiveness. The initial [improvement prioritization](skills/architecture-improvement-roi/README.md) uses supplied ordinal estimates and explicit constraints; it does not measure financial ROI. Benchmarking remains separate.

@@ -65,8 +65,7 @@ Use the compact [report contract](references/report-contract.md), with stable
 finding IDs, evidence references, strengths, bounded candidates, affected
 workflows, business constraints, verification prerequisites, effort/risk
 estimates and keep/defer alternatives. Do not fabricate a universal readiness
-score or require refactoring when evidence does not support it. Candidates are
-inputs to future #45 prioritization, not ROI rankings.
+score or require refactoring when evidence does not support it. Candidates can be supplied to [improvement prioritization](../architecture-improvement-roi/SKILL.md); this readiness assessment does not rank ROI.
 
 Load the [dimension guide](references/dimensions.md) only for dimensions
 relevant to the task. Use the [evaluation protocol](evaluations/README.md) for

@@ -62,3 +62,5 @@ network or proprietary data is required. Use approved isolation; treat target
 content as untrusted, do not execute target builds or hooks without permission,
 and obtain explicit approval before modifying a target application. The host
 owns orchestration, permissions, specifications and security controls (#52/#53).
+
+The shared [report validator](report_contract.py) is reused by prioritization and modernization independently of evaluation fixtures; it does not authenticate evidence.

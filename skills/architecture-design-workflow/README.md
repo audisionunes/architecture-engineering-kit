@@ -17,7 +17,7 @@ meaningful alternatives, and trace responsibilities, ownership, dependency
 rules, integration contracts, proposed ADRs, risks and checks. Never invent
 numeric SLOs or assume a style. A ranked recommendation is not authorization.
 The versioned artifact can be supplied to #40, which may also accept equivalent
-artifacts and remains independently usable. This PR does not implement #40.
+artifacts and remains independently usable. See the [modernization workflow](../architecture-modernization-workflow/README.md).
 
 ## Review the synthetic proposals
 

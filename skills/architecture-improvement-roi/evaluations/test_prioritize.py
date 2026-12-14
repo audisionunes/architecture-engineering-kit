@@ -2,6 +2,7 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -12,6 +13,9 @@ ROOT = SCRIPT.parents[2]
 spec = importlib.util.spec_from_file_location("roi", SCRIPT)
 roi = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(roi)
+fixture_spec = importlib.util.spec_from_file_location("readiness_fixtures", ROOT / "skills/agentic-readiness/evaluations/evaluate.py")
+fixtures = importlib.util.module_from_spec(fixture_spec)
+fixture_spec.loader.exec_module(fixtures)
 
 
 def invoke(*args):
@@ -25,7 +29,7 @@ def invoke(*args):
 def evidence_reports(directory):
     output = []
     for case_id, language in (("java-reference", "java"), ("go-reference", "go")):
-        case = next(c for c in roi.readiness.CASES if c["id"] == case_id)
+        case = next(c for c in fixtures.CASES if c["id"] == case_id)
         graph = json.loads(invoke(ROOT / "plugins/dependency-analyzer/analyzer.py", ROOT / case["root"]))
         graph_path = directory / (language + "-graph.json")
         metrics_path = directory / (language + "-metrics.json")
@@ -47,7 +51,7 @@ def evidence_reports(directory):
         assert (measured["ca"], measured["ce"], measured["instability"]) == (1, 1, 0.5)
         assert all((ROOT / path).is_file() for path in case["evidence_paths"])
         assert "QUOTE-BOUNDARY" in (ROOT / "reference-applications/README.md").read_text(encoding="utf-8")
-        report = roi.readiness.oracle(case, roi.readiness.artifact_hash(graph), roi.readiness.artifact_hash(metrics))
+        report = fixtures.oracle(case, fixtures.artifact_hash(graph), fixtures.artifact_hash(metrics))
         report["scope"]["revision"] = "synthetic-reference"
         report["scope"]["workflow"] = "quote maintenance"
         report["evidence"][0]["fact"] = "Reference documentation declares the fixture boundary."
@@ -257,6 +261,24 @@ class PrioritizeTest(unittest.TestCase):
         self.assertEqual([x["id"] for x in result["groups"][0]["candidates"]],
                          ["GO-EXAMPLE", "JAVA-EXAMPLE"])
         self.assertEqual(result["financial_roi"], "not calculated")
+
+    def test_runtime_validation_does_not_require_evaluation_assets(self):
+        self.data["candidates"] = [candidate("one", "go")]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for path in ("skills/architecture-improvement-roi/prioritize.py",
+                         "skills/agentic-readiness/report_contract.py",
+                         "harnesses/architecture-policy/engine.py",
+                         "harnesses/go-architecture/check.py"):
+                dest = root / path
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / path, dest)
+            input_file = root / "input.json"
+            input_file.write_text(json.dumps(self.data), encoding="utf-8")
+            result = subprocess.run([sys.executable, str(root / "skills/architecture-improvement-roi/prioritize.py"),
+                                     "--input", str(input_file)], capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(json.loads(result.stdout)["groups"])
 
 
 if __name__ == "__main__":

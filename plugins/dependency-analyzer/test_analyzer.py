@@ -73,6 +73,22 @@ class AnalyzerTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "oversized"):
                 analyze(root)
 
+    def test_java25_unsupported_forms_fail_without_partial_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "Sample.java"
+            for content, reason in (
+                ("package demo; import module java.base; class Sample {}", "unsupported Java import syntax"),
+                ('void main() { System.out.println("example"); }', "missing or unsupported Java package"),
+            ):
+                source.write_text(content, encoding="utf-8")
+                stdout, stderr = StringIO(), StringIO()
+                with self.subTest(content=content), patch("sys.argv", ["analyzer", str(root)]):
+                    with redirect_stdout(stdout), redirect_stderr(stderr):
+                        self.assertEqual(analyzer.main(), 2)
+                    self.assertEqual(stdout.getvalue(), "")
+                    self.assertIn(reason, stderr.getvalue())
+
     def test_invalid_import_and_encoding_fail(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Modos: Govern, Assess. Este projeto sintético Java 17 demonstra verificações ArchUnit específicas do projeto. Ele complementa testes, CI ou harnesses de agentes existentes. A plataforma anfitriã continua responsável por especificações, orquestração, permissões e segurança. A compatibilidade com uma plataforma específica depende de seus pontos de extensão e ainda não foi validada.
+Modos: Govern, Assess. Este projeto sintético usa Java 17 por padrão e demonstra verificações ArchUnit específicas do projeto. Veja a [matriz de compatibilidade Java 17/21/25](COMPATIBILITY.pt-BR.md). Ele complementa testes, CI ou harnesses de agentes existentes. A plataforma anfitriã continua responsável por especificações, orquestração, permissões e segurança. A compatibilidade com uma plataforma específica depende de seus pontos de extensão e ainda não foi validada.
 
 ## Execução
 

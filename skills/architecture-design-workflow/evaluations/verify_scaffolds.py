@@ -9,6 +9,8 @@ import tempfile
 
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "harnesses/java-architecture"))
+from verify_classfiles import check_if_requested
 
 
 def run(command, *, cwd=None, env=None, timeout=180):
@@ -42,6 +44,9 @@ def main():
                 good = run(command)
                 require(good.returncode == 0 and "Tests run: 3, Failures: 0, Errors: 0" in good.stdout,
                         good, "Java functional and architecture checks did not pass")
+                check_if_requested(destination / "target", [
+                    "classes/org/aek/title/domain/Title.class",
+                    "test-classes/org/aek/title/ArchitectureTest.class"])
                 test = destination / "src/test/java/org/aek/title/TitleTest.java"
                 original = test.read_text(encoding="utf-8")
                 changed = original.replace('assertEquals("Hello", title.value())', 'assertEquals("WRONG", title.value())')

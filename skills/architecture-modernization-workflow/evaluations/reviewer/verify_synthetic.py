@@ -12,6 +12,8 @@ import tempfile
 
 HERE = Path(__file__).resolve().parents[2]
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "harnesses/java-architecture"))
+from verify_classfiles import check_if_requested
 SOURCES = {
     "go": ("go.mod", "policy.json", "ratchets.json", "domain/quote.go", "domain/quote_test.go",
            "audit/receipt.go", "storage/memory.go"),
@@ -112,6 +114,8 @@ def java_demo(root, work):
     before = run([*command, "-Dtest=QuoteServiceTest,ArchitectureEvidenceTest", "clean", "test"])
     if "Tests run: 3, Failures: 0, Errors: 0" not in before or "BUILD SUCCESS" not in before:
         raise ValueError("baseline Java tests did not run as expected")
+    check_if_requested(root / "target", ["classes/org/aek/reference/domain/QuoteService.class",
+                                       "test-classes/org/aek/reference/ArchitectureEvidenceTest.class"])
     if not before_graph["cycles"]:
         raise ValueError("expected Java legacy cycle missing")
     source = root / "src/main/java/org/aek/reference/domain/QuoteService.java"
@@ -131,6 +135,8 @@ def java_demo(root, work):
     after = run([*command, "-Dtest=QuoteServiceTest,ArchitectureImprovedTest", "clean", "test"])
     if "Tests run: 3, Failures: 0, Errors: 0" not in after or "BUILD SUCCESS" not in after:
         raise ValueError("improved Java tests did not run as expected")
+    check_if_requested(root / "target", ["classes/org/aek/reference/domain/QuoteService.class",
+                                       "test-classes/org/aek/reference/ArchitectureImprovedTest.class"])
     if after_graph["cycles"]:
         raise ValueError("Java lexical cycle remains")
     if digest(functional.read_bytes()) != expected_test_hash or digest(legacy_test.read_bytes()) != legacy_test_hash:
@@ -165,6 +171,7 @@ def java_demo(root, work):
             "before_metric_provenance": before_metrics["provenance"], "after_metric_provenance": after_metrics["provenance"],
             "before_cycles": before_graph["cycles"], "after_cycles": after_graph["cycles"],
             "java_runtime": runtime, "maven": mvn_version,
+            "verified_classfile_release": int(os.environ["AEK_JAVA_RELEASE"]) if "AEK_JAVA_RELEASE" in os.environ else None,
             "limitation": "Lexical metrics and compiled ArchUnit differ; no Java finding-level ratchet."}
 
 
@@ -293,7 +300,8 @@ def main():
         tools = {p: digest((ROOT / p).read_bytes()) for p in (
             "plugins/dependency-analyzer/analyzer.py", "plugins/dependency-analyzer/stdlib_go1_23.json",
             "plugins/architecture-metrics/metrics.py", "harnesses/architecture-policy/engine.py",
-            "harnesses/go-architecture/check.py", "harnesses/architecture-fitness/fitness.py")}
+            "harnesses/go-architecture/check.py", "harnesses/architecture-fitness/fitness.py",
+            "harnesses/java-architecture/verify_classfiles.py")}
         print(json.dumps({"schema_version": 1, "scope": "isolated synthetic reference production",
                           "approval": "explicit synthetic test flag", "language": args.language,
                           "result": result, "tool_sha256": tools, "python_version": sys.version.split()[0],

@@ -73,3 +73,5 @@ The initial [Architecture Design Workflow](skills/architecture-design-workflow/R
 The initial [Architecture Modernization Workflow](skills/architecture-modernization-workflow/README.md) composes read-only evidence and approved synthetic before/after checks. Production execution and model effectiveness remain separately controlled and unproven.
 
 The initial [Skill Evaluation Harness](harnesses/skill-evaluation/README.md) supports isolated synthetic tasks and reviewer-adjudicated comparisons. It does not run models or establish effectiveness; the fuller productivity experiment remains #46.
+
+The approved [Java 25 compatibility prerequisite](harnesses/java-architecture/COMPATIBILITY.md) validates actual Java 17/21/25 source and bytecode before benchmark trials and distribution. It does not establish production or host compatibility.

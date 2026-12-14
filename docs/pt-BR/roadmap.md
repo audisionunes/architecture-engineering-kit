@@ -73,3 +73,5 @@ O [fluxo inicial de design de arquitetura](../../skills/architecture-design-work
 O [fluxo inicial de modernização](../../skills/architecture-modernization-workflow/README.pt-BR.md) compõe evidências de leitura e verificações sintéticas aprovadas de antes e depois. Execução em produção e eficácia de modelos permanecem controladas separadamente e não comprovadas.
 
 O [harness inicial de avaliação de skills](../../harnesses/skill-evaluation/README.pt-BR.md) oferece tarefas sintéticas isoladas e comparações avaliadas por revisores. Não executa modelos nem comprova eficácia; o experimento mais amplo de produtividade permanece na #46.
+
+O [pré-requisito aprovado de compatibilidade Java 25](../../harnesses/java-architecture/COMPATIBILITY.pt-BR.md) valida código e bytecode reais de Java 17/21/25 antes dos experimentos de benchmark e distribuição. Ele não comprova compatibilidade com produção ou plataformas hospedeiras.

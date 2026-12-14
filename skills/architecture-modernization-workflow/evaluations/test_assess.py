@@ -20,6 +20,7 @@ spec.loader.exec_module(fixtures)
 def manifest(directory, language="go"):
     reports = fixtures.evidence_reports(directory)
     source = next(x for x in reports if x["id"] == language)
+    source["report"]["scope"]["constraints"] = ["Preserve current behavior."]
     graph = json.loads((directory / (language + "-graph.json")).read_text(encoding="utf-8"))
     metrics = json.loads((directory / (language + "-metrics.json")).read_text(encoding="utf-8"))
     scope_root = "reference-applications/go" if language == "go" else "reference-applications/java/src/main"
@@ -162,6 +163,51 @@ class AssessmentTest(unittest.TestCase):
         data["approval"]["execution"]["status"] = "approved"
         with self.assertRaisesRegex(ValueError, "ready candidates"):
             assess(data)
+
+    def test_approved_execution_rejects_conflicting_business_context(self):
+        approved = copy.deepcopy(self.data)
+        approved["approval"]["plan"]["status"] = "approved"
+        approved["approval"]["execution"]["status"] = "approved"
+        self.assertEqual(assess(approved)["approval"]["execution"]["status"], "approved")
+        for change in ("new_constraint", "conflicting_constraint", "stale_readiness", "target_extra"):
+            data = copy.deepcopy(approved)
+            if change == "new_constraint":
+                data["business"]["constraints"].append("No changes to receipt format.")
+                data["target_design"]["artifact"]["constraints"].append("No changes to receipt format.")
+            elif change == "conflicting_constraint":
+                data["business"]["constraints"] = ["Change the receipt format."]
+                data["target_design"]["artifact"]["constraints"] = ["Change the receipt format."]
+            elif change == "stale_readiness":
+                data["prioritization"]["reports"][0]["report"]["scope"]["constraints"].append("Keep the existing receipt format.")
+            else:
+                data["target_design"]["artifact"]["constraints"].append("Change the receipt format.")
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "constraints"):
+                assess(data)
+
+        reordered = copy.deepcopy(approved)
+        constraints = ["Preserve current behavior.", "Keep receipt format."]
+        reordered["business"]["constraints"] = constraints
+        reordered["prioritization"]["reports"][0]["report"]["scope"]["constraints"] = list(reversed(constraints))
+        reordered["target_design"]["artifact"]["constraints"] = constraints
+        self.assertEqual(assess(reordered)["mode"], "planning_only")
+
+        multiple = copy.deepcopy(approved)
+        second = copy.deepcopy(multiple["prioritization"]["reports"][0])
+        second["id"] = "second-report"
+        multiple["prioritization"]["reports"].append(second)
+        self.assertEqual(assess(multiple)["mode"], "planning_only")
+        second["report"]["scope"]["constraints"] = ["Conflicting second report."]
+        with self.assertRaisesRegex(ValueError, "readiness and modernization business constraints mismatch"):
+            assess(multiple)
+
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "conflict.json"
+            approved["business"]["constraints"].append("New business constraint.")
+            path.write_text(json.dumps(approved), encoding="utf-8")
+            result = subprocess.run([sys.executable, str(HERE / "assess.py"), "--input", str(path)],
+                                    capture_output=True, text=True, timeout=30)
+            self.assertEqual((result.returncode, result.stdout), (2, ""))
+            self.assertIn("constraints mismatch", result.stderr)
 
     def test_missing_readiness_and_unsupported_review_are_not_promoted(self):
         data = copy.deepcopy(self.data)

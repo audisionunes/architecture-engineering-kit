@@ -17,7 +17,14 @@ requirements, invariants, constraints, existing tests, unknowns, a schema-2
 graph and metrics, and #44/#45 evidence. The entry point reuses the existing
 modularity verifier, readiness contract and ROI prioritizer. This MVP accepts
 one nonempty language scope per assessment; assess mixed-language scopes
-separately:
+separately.
+
+Every supplied readiness report and target design must declare the same
+business constraints as the modernization input, using exact text (order does
+not matter). Changed or missing constraints require review and refreshed
+readiness/prioritization and design artifacts; mismatches are rejected even
+with approval labels. Text equality cannot establish semantic compatibility.
+Run the read-only entry point with:
 
 ~~~sh
 python3 skills/architecture-modernization-workflow/assess.py --input INPUT.json
@@ -89,6 +96,11 @@ fitness ratchets and generic policy execution are unavailable. Go tests use
 `GOPROXY=off`, `GOSUMDB=off`, `GOTOOLCHAIN=local` and `GOWORK=off`.
 Java 17 and Maven require approved dependency provisioning; transitive artifact
 hashes are not locked. No real target application is executed.
+
+The Java example retains the original public infrastructure formatter for
+compatibility and duplicates its implementation in the domain copy to remove
+the forbidden dependency. The resulting duplication is remaining design debt,
+not a recommendation for a production refactoring.
 
 The demonstration implementation is in `evaluations/reviewer/`. **Exclude that
 directory and its contents from future agent-visible benchmark task inputs.**

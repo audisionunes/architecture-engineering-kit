@@ -17,7 +17,14 @@ requisitos, invariantes, restrições, testes existentes, desconhecidos, grafo e
 métricas schema 2 e evidências das issues #44/#45. O ponto de entrada
 reutiliza o verificador de modularidade, contrato de prontidão e priorizador.
 Este MVP aceita um escopo não vazio de uma linguagem por avaliação; avalie
-escopos mistos separadamente:
+escopos mistos separadamente.
+
+Cada relatório de prontidão e design alvo fornecido deve declarar as mesmas
+restrições de negócio da entrada de modernização, com texto exato (a ordem não
+importa). Restrições alteradas ou ausentes exigem revisão e atualização dos
+artefatos de prontidão/priorização e design; divergências são rejeitadas mesmo
+com rótulos de aprovação. Texto igual não comprova compatibilidade semântica.
+Execute o avaliador somente leitura com:
 
 ~~~sh
 python3 skills/architecture-modernization-workflow/assess.py --input INPUT.json
@@ -92,6 +99,11 @@ achado e execução genérica de políticas estão indisponíveis. Go usa
 `GOPROXY=off`, `GOSUMDB=off`, `GOTOOLCHAIN=local` e `GOWORK=off`.
 Java 17 e Maven exigem provisionamento aprovado; hashes transitivos não estão
 fixados. Nenhuma aplicação alvo real é executada.
+
+O exemplo Java mantém o formatador público original de infraestrutura por
+compatibilidade e duplica sua implementação no domínio para remover a
+dependência proibida. Essa duplicação permanece como dívida de design, não
+como recomendação de refatoração para produção.
 
 A implementação da demonstração está em `evaluations/reviewer/`. **Exclua
 esse diretório e seu conteúdo das futuras entradas de benchmark visíveis a

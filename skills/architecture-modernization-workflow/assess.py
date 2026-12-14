@@ -90,6 +90,8 @@ def assess(data):
         report_scope = report["scope"]
         if report_scope["root"] != scope["root"] or report_scope["revision"] != scope["revision"]:
             raise ValueError("readiness scope or revision mismatch")
+        if set(report_scope["constraints"]) != set(business["constraints"]):
+            raise ValueError("readiness and modernization business constraints mismatch")
         if report_scope["artifact_status"] == "compatible_unverified" and (
                 report_scope["graph_identity"] != graph_id or report_scope["metrics_identity"] != metrics_id):
             raise ValueError("readiness artifact identity mismatch")
@@ -136,7 +138,7 @@ def assess(data):
             raise ValueError("unsupported target design kind")
         if (scope["language"] not in languages
                 or any(target_requirements.get(r["id"]) != r["statement"] for r in business["requirements"])
-                or not set(business["constraints"]) <= target_constraints):
+                or set(business["constraints"]) != target_constraints):
             raise ValueError("target design scope, requirements or constraints do not match")
         target_status = "caller_assessed" if target["applicability"]["status"] == "applicable" else "unverified"
 

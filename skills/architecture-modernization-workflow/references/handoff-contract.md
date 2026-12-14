@@ -14,7 +14,7 @@ Input schema 1 contains:
 | `scope` | Relative `root`, known `revision`, `language` (`java`/`go`), and `graph_scope`/`metrics_scope` equal to the declared root. This MVP requires a nonempty single-language graph; assess mixed-language scopes separately. |
 | `business` | Nonempty `objectives`, `requirements` (unique `id` and `statement`), `invariants`, `constraints`, `existing_tests`, and an explicit `unknowns` list. |
 | `graph`, `metrics` | Actual schema-2 producer JSON. The existing modularity verifier checks their canonical graph hash, schema, caller-supplied revision, scope and package set. |
-| `prioritization` | A complete input for the existing #45 prioritizer, containing #44 readiness reports and candidates. Compatible report scope, revision and artifact identities must match the supplied graph and metrics. Missing/incompatible reports remain deferred according to #45. |
+| `prioritization` | A complete input for the existing #45 prioritizer, containing #44 readiness reports and candidates. Each supplied readiness report's scope constraints must equal the modernization business constraints as an unordered set of exact strings. Scope, revision and compatible artifact identities must match the supplied graph and metrics. Missing/incompatible reports remain deferred according to #45. |
 | `target_design` | `kind` is `aek-031`, `equivalent` or `none`; see below. |
 | `alternatives` | `meaningful` boolean, `rationale`, and `options` with `kind`, `description`, `tradeoffs`. When meaningful, include `keep`, `local` and `larger`. |
 | `risks`, `decisions` | Risk objects carry `id`, `classification` (observed/hypothesis/unknown), `statement`, `mitigation`, `report_id` and `evidence_ids`. Proposed decisions carry `id`, `status`, selected `option`, `rationale`, `report_id` and `evidence_ids`. Observed risks and proposed decisions require linked evidence. Empty lists require explicit business unknowns. |
@@ -27,11 +27,19 @@ For `target_design.kind: aek-031`, provide the actual #41 artifact and
 #41 validator is reused. For `equivalent`, use an artifact with `languages`,
 `requirements` (ID and statement), `constraints`, `summary` and
 `tradeoffs`, plus the same applicability object. Supplied requirement IDs
-and statements and business constraints must match; the target must support
+and statements must match and target constraints must equal the modernization
+business constraints as an unordered set of exact strings; the target must support
 the language. Applicability and approval are caller assertions, not
 authenticated facts. For an independent entry without a target, use
 `{"kind":"none","artifact":null,"applicability":null}`; the report says
 `not_supplied`.
+
+No semantic equivalence or conflict resolution is inferred from free text. A
+changed, additional or omitted constraint requires the caller to review and
+refresh the relevant readiness/prioritization and design artifacts before
+resubmission. Equal text does not prove the constraints are complete or
+mutually compatible; independent business review and execution approval remain
+necessary. Mismatches are rejected even when approval labels are supplied.
 
 Output contains the supplied scope/business context, graph and metrics hashes
 and consistency checks, readiness reports, #45 backlog, target and

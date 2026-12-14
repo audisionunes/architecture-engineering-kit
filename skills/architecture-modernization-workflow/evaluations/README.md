@@ -4,7 +4,8 @@ Run `python3 -m unittest discover -s skills/architecture-modernization-workflow/
 Tests build planning inputs from actual #27 Java and Go graph/metrics producers
 and #44/#45 contracts. They exercise equivalent and #41 target designs, an
 independent entry without a target, mismatched scope/hash/requirements,
-missing business constraints, blocked candidates, invalid JSON and missing
+missing or conflicting business constraints even with execution approval,
+blocked candidates, invalid JSON and missing
 execution/baseline authorization. The assessor itself executes no target code.
 
 The reviewer-only `reviewer/verify_synthetic.py` requires explicit flags and

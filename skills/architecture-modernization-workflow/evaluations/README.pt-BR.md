@@ -4,7 +4,8 @@ Execute `python3 -m unittest discover -s skills/architecture-modernization-workf
 Os testes montam entradas de planejamento com produtores reais de grafo e
 métricas das referências Java e Go #27 e contratos #44/#45. Verificam designs
 equivalentes e #41, entrada independente sem alvo, escopo/hash/requisitos
-incompatíveis, restrições de negócio ausentes, candidatos bloqueados, JSON
+incompatíveis, restrições de negócio ausentes ou conflitantes mesmo com
+aprovação de execução, candidatos bloqueados, JSON
 inválido e ausência de autorização de execução/baseline. O avaliador não
 executa código alvo.
 

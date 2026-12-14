@@ -29,6 +29,10 @@ Use [Modularity Analysis](../modularity-analysis/SKILL.md),
 Reuse their contracts and tools instead of re-extracting dependencies or
 inventing ROI. Preserve blocked and deferred candidates; do not treat a ranked
 candidate as an authorized change.
+Ensure each readiness report, prioritization context, modernization manifest
+and supplied target design use the same business constraints. Review any
+changed constraints and refresh stale artifacts before ranking or approval;
+matching text does not replace semantic business review.
 
 ## Compare and plan
 

@@ -51,6 +51,8 @@ jobs:
         run: python3 -m unittest discover -s skills/agentic-readiness/evaluations -p 'test_*.py'
       - name: Verify architecture improvement prioritization
         run: python3 -m unittest discover -s skills/architecture-improvement-roi/evaluations -p 'test_*.py'
+      - name: Verify architecture design artifact and scaffold controls
+        run: python3 -m unittest discover -s skills/architecture-design-workflow/evaluations -p 'test_*.py'
   java-architecture:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -82,6 +84,11 @@ jobs:
           export JAVA_HOME="$JAVA_HOME_17_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
           mvn -B -ntp -f reference-applications/java/pom.xml clean test
+      - name: Verify synthetic Java design scaffold
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          python3 skills/architecture-design-workflow/evaluations/verify_scaffolds.py --language java
   go-reference:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -98,3 +105,5 @@ jobs:
         run: |
           go version
           go test ./...
+      - name: Verify synthetic Go design scaffold
+        run: python3 skills/architecture-design-workflow/evaluations/verify_scaffolds.py --language go

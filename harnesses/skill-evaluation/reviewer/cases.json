@@ -1,0 +1,20 @@
+{
+  "java": {
+    "expected": ["quote-boundary"],
+    "explanation": "The synthetic domain calls infrastructure despite its stated boundary.",
+    "evidence": "reference-applications/java/src/main/java/org/aek/reference/domain/QuoteService.java",
+    "acceptance": ["reference-applications/java/src/test/java/org/aek/reference/QuoteServiceTest.java", "reference-applications/java/src/test/java/org/aek/reference/ArchitectureEvidenceTest.java"]
+  },
+  "go": {
+    "expected": ["quote-boundary"],
+    "explanation": "The synthetic domain calls audit despite its stated boundary.",
+    "evidence": "reference-applications/go/domain/quote.go",
+    "acceptance": ["reference-applications/go/domain/quote_test.go", "reference-applications/go/policy.json"]
+  },
+  "go-alt": {
+    "expected": [],
+    "explanation": "The synthetic order domain does not import infrastructure.",
+    "evidence": "harnesses/go-architecture/fixtures/good/domain/order.go",
+    "acceptance": ["harnesses/go-architecture/test_check.py"]
+  }
+}

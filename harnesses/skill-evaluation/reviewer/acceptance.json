@@ -1,0 +1,7 @@
+{
+  "harnesses/go-architecture/test_check.py": "8cbb5b5159e07d262956dffd36c9c4202b1498737002973db2c2b6fdfe089315",
+  "reference-applications/go/domain/quote_test.go": "25ec4c626dfc72e427efe15736c873b988fd21407b8ac24947263bb782e8c09d",
+  "reference-applications/go/policy.json": "ac85ad8c5bf19541122ada593dfa393ce2af9e171b03632cc2d70359f7a1e016",
+  "reference-applications/java/src/test/java/org/aek/reference/ArchitectureEvidenceTest.java": "884a19ab4a30ad5a52b4931fe4b3fd6b068fd121220e160f7ed9bb4fe835e86b",
+  "reference-applications/java/src/test/java/org/aek/reference/QuoteServiceTest.java": "92994703f0962aaaf24af300215fab05ee343915a594153bd58c7b416ff98475"
+}

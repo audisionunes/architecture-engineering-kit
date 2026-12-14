@@ -71,3 +71,5 @@ A [avaliação inicial de prontidão para agentes](../../skills/agentic-readines
 O [fluxo inicial de design de arquitetura](../../skills/architecture-design-workflow/README.pt-BR.md) integra características e design de componentes, com scaffolds sintéticos explicitamente aprovados. O fluxo de modernização permanece uma capacidade separada.
 
 O [fluxo inicial de modernização](../../skills/architecture-modernization-workflow/README.pt-BR.md) compõe evidências de leitura e verificações sintéticas aprovadas de antes e depois. Execução em produção e eficácia de modelos permanecem controladas separadamente e não comprovadas.
+
+O [harness inicial de avaliação de skills](../../harnesses/skill-evaluation/README.pt-BR.md) oferece tarefas sintéticas isoladas e comparações avaliadas por revisores. Não executa modelos nem comprova eficácia; o experimento mais amplo de produtividade permanece na #46.

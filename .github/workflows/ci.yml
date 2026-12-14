@@ -55,6 +55,8 @@ jobs:
         run: python3 -m unittest discover -s skills/architecture-design-workflow/evaluations -p 'test_*.py'
       - name: Verify read-only modernization assessment
         run: python3 -m unittest discover -s skills/architecture-modernization-workflow/evaluations -p 'test_*.py'
+      - name: Verify skill evaluation harness
+        run: python3 -m unittest discover -s harnesses/skill-evaluation -p 'test_*.py'
   java-architecture:
     runs-on: ubuntu-latest
     timeout-minutes: 10

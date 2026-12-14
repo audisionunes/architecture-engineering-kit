@@ -22,6 +22,8 @@ Explore as [aplicações sintéticas de referência](reference-applications/READ
 
 Planeje novos sistemas com o [fluxo de design de arquitetura](skills/architecture-design-workflow/README.pt-BR.md) e avalie sistemas existentes com o [fluxo de modernização](skills/architecture-modernization-workflow/README.pt-BR.md).
 
+Use o [harness de avaliação de skills](harnesses/skill-evaluation/README.pt-BR.md) para comparações avaliadas por revisores; verificações sintéticas não comprovam eficácia de modelos.
+
 Consulte o [roadmap](docs/pt-BR/roadmap.md), o [guia de contribuição](docs/pt-BR/contributing.md) e a [política de segurança](docs/pt-BR/security.md). Veja os [princípios de arquitetura para Java e Go](docs/pt-BR/architecture-principles.md).
 
 Inglês é o idioma canônico; documentação voltada ao usuário deve ter versão em PT-BR. Execução local, sem serviços pagos obrigatórios. Não aceitamos código ou dados proprietários.

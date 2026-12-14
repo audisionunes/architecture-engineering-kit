@@ -22,6 +22,8 @@ Explore the [synthetic reference applications](reference-applications/README.md)
 
 Plan new systems with the [architecture design workflow](skills/architecture-design-workflow/README.md) and assess existing systems with the [modernization workflow](skills/architecture-modernization-workflow/README.md).
 
+Use the [skill evaluation harness](harnesses/skill-evaluation/README.md) for reviewer-adjudicated comparisons; synthetic checks do not establish model effectiveness.
+
 Start with the [roadmap](ROADMAP.md) and [contribution guide](CONTRIBUTING.md). See the [Java and Go architecture principles](docs/en/architecture-principles.md). Report vulnerabilities privately according to [SECURITY.md](SECURITY.md).
 
 English is canonical; user-facing documentation must have a Brazilian Portuguese counterpart. The toolkit is designed for local-first use, without mandatory paid services. No proprietary code or data is accepted.

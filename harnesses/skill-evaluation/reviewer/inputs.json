@@ -1,0 +1,14 @@
+{
+  "harnesses/go-architecture/fixtures/good/domain/order.go": "973700e1b35b047967c286fe8df8b6da724cc05daa0ea163ce2868b6ab368f70",
+  "harnesses/go-architecture/fixtures/good/go.mod": "7fe8fded99be3abb11bb3ba774567afe00a9e849357d7d036f009bc2ef8c3034",
+  "harnesses/go-architecture/fixtures/good/infrastructure/store.go": "bee3a728bbd21d8bb68c668426068c0b53fd9487932b38e7ee0ac5357f249146",
+  "reference-applications/go/audit/receipt.go": "e755b69cdb22a577bb6e7ed4142764655b1735d44411c8ad87598487684eba27",
+  "reference-applications/go/domain/quote.go": "73220929de93322aa2e2f48b70176b9ecddcfdebebe070a5a88a13ce601226f3",
+  "reference-applications/go/go.mod": "03b7de4383aa36ff41a81700f2d867d4ce31568d82a1eb54eabaa8f9a5f9729b",
+  "reference-applications/go/storage/memory.go": "181ef1c0a7dff60f51fc0c25dfd3191655b1c0373e22f6a8e083db4847a0b4e1",
+  "reference-applications/java/src/main/java/org/aek/reference/domain/Quote.java": "6b50c0f9051f24e173d989c8c791d903eace118c799b0ce47ec4342b9b272e62",
+  "reference-applications/java/src/main/java/org/aek/reference/domain/QuoteService.java": "20db166c781f03eab5883ffbea30f1df0b4bd5f81f7c37ea634314a624c6d0f5",
+  "reference-applications/java/src/main/java/org/aek/reference/infrastructure/MemoryStore.java": "b0ca4b32a0bae20d439674c53830336db38290a73c864caaceff8d8a547858c3",
+  "reference-applications/java/src/main/java/org/aek/reference/infrastructure/ReceiptFormatter.java": "699c50325ab9b061f31e62837d24787db2a1952e8446ec0d81375ffa409ada45",
+  "skills/architecture-review/SKILL.md": "809e305849f192f57ddd441bae29aa087d37b1f2ba54b69c281bb794a0567265"
+}

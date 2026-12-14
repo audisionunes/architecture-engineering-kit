@@ -1,0 +1,326 @@
+{
+  "adjudications": [
+    {
+      "claim_id": "claim-1",
+      "rationale": "Synthetic reviewer adjudication; not model output.",
+      "reviewer": "synthetic reviewer",
+      "run_id": "java-baseline",
+      "truth_id": "quote-boundary",
+      "verdict": "match"
+    },
+    {
+      "claim_id": "claim-1",
+      "rationale": "Synthetic reviewer adjudication; not model output.",
+      "reviewer": "synthetic reviewer",
+      "run_id": "java-skill-assisted",
+      "truth_id": "quote-boundary",
+      "verdict": "match"
+    },
+    {
+      "claim_id": "claim-1",
+      "rationale": "Synthetic reviewer adjudication; not model output.",
+      "reviewer": "synthetic reviewer",
+      "run_id": "go-baseline",
+      "truth_id": "quote-boundary",
+      "verdict": "match"
+    },
+    {
+      "claim_id": "claim-1",
+      "rationale": "Synthetic reviewer adjudication; not model output.",
+      "reviewer": "synthetic reviewer",
+      "run_id": "go-skill-assisted",
+      "truth_id": "quote-boundary",
+      "verdict": "match"
+    }
+  ],
+  "protocol": {
+    "cases": [
+      {
+        "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+        "id": "java",
+        "inputs": {
+          "baseline": "sha256:d071b62d85b2e355ad44ab8e4756d8466181765045a0fdd49f92b9d363773c2a",
+          "skill-assisted": "sha256:8fc7a8d2a1e8bb7dc69f50bccd773228433ff3acff3b13ac44397c9e741716d7"
+        },
+        "language": "java",
+        "truth": [
+          "quote-boundary"
+        ]
+      },
+      {
+        "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+        "id": "go",
+        "inputs": {
+          "baseline": "sha256:2c6dc70de95566342ecd2a5462606b4b99502a72bf7eff963969e7f247c5b6d7",
+          "skill-assisted": "sha256:4f8c2897377106e5826d064be95ab167664de842f7fea4d002d6c5f2ef96999c"
+        },
+        "language": "go",
+        "truth": [
+          "quote-boundary"
+        ]
+      },
+      {
+        "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+        "id": "go-alt",
+        "inputs": {
+          "baseline": "sha256:48a578fb283e72c29eec518c9d6611d07b13399aae1690dfe735bf8580dbf7f9",
+          "skill-assisted": "sha256:eda65512315f4d4322c71e9ded202113a4e278e725d11f0b9fa332a20a0f0997"
+        },
+        "language": "go",
+        "truth": []
+      }
+    ],
+    "id": "synthetic-reference-v1",
+    "identity": "sha256:fba2a565e9b1281637d1868217265446628ca4af82e95e65e1d30970b469b7f6",
+    "repeats": 1
+  },
+  "runs": [
+    {
+      "case_id": "java",
+      "checks": {
+        "architecture": {
+          "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+          "evidence": "not run; synthetic records only",
+          "status": "unavailable"
+        },
+        "functional": {
+          "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+          "evidence": "not run; synthetic records only",
+          "status": "unavailable"
+        }
+      },
+      "claims": [
+        {
+          "evidence": "Reviewer supplied alternate source reference",
+          "id": "claim-1",
+          "text": "Synthetic observation"
+        }
+      ],
+      "condition": "baseline",
+      "id": "java-baseline",
+      "metadata": {
+        "artifact_identity": "sha256:e8ee5aab825b3cb752e5aa40056bddee12dc85fb9624d94e89ca5e668bb15cbf",
+        "input_identity": "sha256:d071b62d85b2e355ad44ab8e4756d8466181765045a0fdd49f92b9d363773c2a",
+        "model": "synthetic example",
+        "permissions": "read only",
+        "revision": "synthetic reference",
+        "settings": "fixed example",
+        "tools": "none"
+      },
+      "observations": {
+        "correctness": "unavailable",
+        "interventions": "unavailable",
+        "regressions": "unavailable",
+        "time": "unavailable",
+        "tokens": "unavailable"
+      },
+      "reason": "Synthetic test record; no model was run.",
+      "repeat": 0,
+      "status": "valid"
+    },
+    {
+      "case_id": "java",
+      "checks": {
+        "architecture": {
+          "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+          "evidence": "not run; synthetic records only",
+          "status": "unavailable"
+        },
+        "functional": {
+          "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+          "evidence": "not run; synthetic records only",
+          "status": "unavailable"
+        }
+      },
+      "claims": [
+        {
+          "evidence": "Reviewer supplied alternate source reference",
+          "id": "claim-1",
+          "text": "Synthetic observation"
+        }
+      ],
+      "condition": "skill-assisted",
+      "id": "java-skill-assisted",
+      "metadata": {
+        "artifact_identity": "sha256:d3af3d4c917d503d3e2ca0dd93f0f425d7fb28e3023af5e39f2323d1e977b9da",
+        "input_identity": "sha256:8fc7a8d2a1e8bb7dc69f50bccd773228433ff3acff3b13ac44397c9e741716d7",
+        "model": "synthetic example",
+        "permissions": "read only",
+        "revision": "synthetic reference",
+        "settings": "fixed example",
+        "tools": "none"
+      },
+      "observations": {
+        "correctness": "unavailable",
+        "interventions": "unavailable",
+        "regressions": "unavailable",
+        "time": "unavailable",
+        "tokens": "unavailable"
+      },
+      "reason": "Synthetic test record; no model was run.",
+      "repeat": 0,
+      "status": "valid"
+    },
+    {
+      "case_id": "go",
+      "checks": {
+        "architecture": {
+          "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+          "evidence": "not run; synthetic records only",
+          "status": "unavailable"
+        },
+        "functional": {
+          "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+          "evidence": "not run; synthetic records only",
+          "status": "unavailable"
+        }
+      },
+      "claims": [
+        {
+          "evidence": "Reviewer supplied alternate source reference",
+          "id": "claim-1",
+          "text": "Synthetic observation"
+        }
+      ],
+      "condition": "baseline",
+      "id": "go-baseline",
+      "metadata": {
+        "artifact_identity": "sha256:bd296b8f8254bc56105d0195cf67456124e6db7a9b67364cca5159d27164ad92",
+        "input_identity": "sha256:2c6dc70de95566342ecd2a5462606b4b99502a72bf7eff963969e7f247c5b6d7",
+        "model": "synthetic example",
+        "permissions": "read only",
+        "revision": "synthetic reference",
+        "settings": "fixed example",
+        "tools": "none"
+      },
+      "observations": {
+        "correctness": "unavailable",
+        "interventions": "unavailable",
+        "regressions": "unavailable",
+        "time": "unavailable",
+        "tokens": "unavailable"
+      },
+      "reason": "Synthetic test record; no model was run.",
+      "repeat": 0,
+      "status": "valid"
+    },
+    {
+      "case_id": "go",
+      "checks": {
+        "architecture": {
+          "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+          "evidence": "not run; synthetic records only",
+          "status": "unavailable"
+        },
+        "functional": {
+          "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+          "evidence": "not run; synthetic records only",
+          "status": "unavailable"
+        }
+      },
+      "claims": [
+        {
+          "evidence": "Reviewer supplied alternate source reference",
+          "id": "claim-1",
+          "text": "Synthetic observation"
+        }
+      ],
+      "condition": "skill-assisted",
+      "id": "go-skill-assisted",
+      "metadata": {
+        "artifact_identity": "sha256:a0e6606f3d9f631d4769faee41fc2d5dbaaccdfe43bb855a098e91958067e2d8",
+        "input_identity": "sha256:4f8c2897377106e5826d064be95ab167664de842f7fea4d002d6c5f2ef96999c",
+        "model": "synthetic example",
+        "permissions": "read only",
+        "revision": "synthetic reference",
+        "settings": "fixed example",
+        "tools": "none"
+      },
+      "observations": {
+        "correctness": "unavailable",
+        "interventions": "unavailable",
+        "regressions": "unavailable",
+        "time": "unavailable",
+        "tokens": "unavailable"
+      },
+      "reason": "Synthetic test record; no model was run.",
+      "repeat": 0,
+      "status": "valid"
+    },
+    {
+      "case_id": "go-alt",
+      "checks": {
+        "architecture": {
+          "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+          "evidence": "not run; synthetic records only",
+          "status": "unavailable"
+        },
+        "functional": {
+          "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+          "evidence": "not run; synthetic records only",
+          "status": "unavailable"
+        }
+      },
+      "claims": [],
+      "condition": "baseline",
+      "id": "go-alt-baseline",
+      "metadata": {
+        "artifact_identity": "sha256:9544e817b3c0f381c02fcad4c3d76588a61faf19dfd7b7353c87158b927cba52",
+        "input_identity": "sha256:48a578fb283e72c29eec518c9d6611d07b13399aae1690dfe735bf8580dbf7f9",
+        "model": "synthetic example",
+        "permissions": "read only",
+        "revision": "synthetic reference",
+        "settings": "fixed example",
+        "tools": "none"
+      },
+      "observations": {
+        "correctness": "unavailable",
+        "interventions": "unavailable",
+        "regressions": "unavailable",
+        "time": "unavailable",
+        "tokens": "unavailable"
+      },
+      "reason": "Synthetic test record; no model was run.",
+      "repeat": 0,
+      "status": "valid"
+    },
+    {
+      "case_id": "go-alt",
+      "checks": {
+        "architecture": {
+          "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+          "evidence": "not run; synthetic records only",
+          "status": "unavailable"
+        },
+        "functional": {
+          "acceptance_identity": "sha256:4b25e8e4dcc0da710c665dc5efea9845c903bf9985c0e9c7b5c7820b4698702a",
+          "evidence": "not run; synthetic records only",
+          "status": "unavailable"
+        }
+      },
+      "claims": [],
+      "condition": "skill-assisted",
+      "id": "go-alt-skill-assisted",
+      "metadata": {
+        "artifact_identity": "sha256:7368031be9d30d4478b17a9b56e140403fdd43c4d453c008e0c649c70256ce7e",
+        "input_identity": "sha256:eda65512315f4d4322c71e9ded202113a4e278e725d11f0b9fa332a20a0f0997",
+        "model": "synthetic example",
+        "permissions": "read only",
+        "revision": "synthetic reference",
+        "settings": "fixed example",
+        "tools": "none"
+      },
+      "observations": {
+        "correctness": "unavailable",
+        "interventions": "unavailable",
+        "regressions": "unavailable",
+        "time": "unavailable",
+        "tokens": "unavailable"
+      },
+      "reason": "Synthetic test record; no model was run.",
+      "repeat": 0,
+      "status": "valid"
+    }
+  ],
+  "schema_version": 1
+}

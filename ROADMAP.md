@@ -71,3 +71,5 @@ The initial [Agentic Readiness Assessment](skills/agentic-readiness/README.md) u
 The initial [Architecture Design Workflow](skills/architecture-design-workflow/README.md) integrates characteristics and component design, with explicitly approved synthetic scaffolds. The modernization workflow remains a separate capability.
 
 The initial [Architecture Modernization Workflow](skills/architecture-modernization-workflow/README.md) composes read-only evidence and approved synthetic before/after checks. Production execution and model effectiveness remain separately controlled and unproven.
+
+The initial [Skill Evaluation Harness](harnesses/skill-evaluation/README.md) supports isolated synthetic tasks and reviewer-adjudicated comparisons. It does not run models or establish effectiveness; the fuller productivity experiment remains #46.

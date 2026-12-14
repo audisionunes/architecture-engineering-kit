@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "scope": "synthetic-title-production",
+  "metrics": [
+    {
+      "package": "go:example.org/aek/design-title/domain",
+      "metric": "ce",
+      "direction": "non_increasing"
+    }
+  ],
+  "exceptions": [],
+  "java_checks": []
+}

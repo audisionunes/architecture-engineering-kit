@@ -20,6 +20,8 @@ AEK is the engineering foundation of a broader product-oriented agentic engineer
 
 Explore the [synthetic reference applications](reference-applications/README.md), the [agentic readiness assessment](skills/agentic-readiness/README.md) and [improvement prioritization](skills/architecture-improvement-roi/README.md).
 
+Plan new systems with the [architecture design workflow](skills/architecture-design-workflow/README.md).
+
 Start with the [roadmap](ROADMAP.md) and [contribution guide](CONTRIBUTING.md). See the [Java and Go architecture principles](docs/en/architecture-principles.md). Report vulnerabilities privately according to [SECURITY.md](SECURITY.md).
 
 English is canonical; user-facing documentation must have a Brazilian Portuguese counterpart. The toolkit is designed for local-first use, without mandatory paid services. No proprietary code or data is accepted.

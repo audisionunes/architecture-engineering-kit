@@ -20,6 +20,8 @@ O AEK é a base de engenharia de uma estratégia mais ampla de engenharia agenti
 
 Explore as [aplicações sintéticas de referência](reference-applications/README.pt-BR.md), a [avaliação de prontidão para agentes](skills/agentic-readiness/README.pt-BR.md) e a [priorização de melhorias](skills/architecture-improvement-roi/README.pt-BR.md).
 
+Planeje novos sistemas com o [fluxo de design de arquitetura](skills/architecture-design-workflow/README.pt-BR.md).
+
 Consulte o [roadmap](docs/pt-BR/roadmap.md), o [guia de contribuição](docs/pt-BR/contributing.md) e a [política de segurança](docs/pt-BR/security.md). Veja os [princípios de arquitetura para Java e Go](docs/pt-BR/architecture-principles.md).
 
 Inglês é o idioma canônico; documentação voltada ao usuário deve ter versão em PT-BR. Execução local, sem serviços pagos obrigatórios. Não aceitamos código ou dados proprietários.

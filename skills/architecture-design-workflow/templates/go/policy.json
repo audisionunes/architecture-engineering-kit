@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "TITLE-BOUNDARY",
+      "kind": "go-import-boundary",
+      "language": "go",
+      "source": "example.org/aek/design-title/domain",
+      "forbidden": "example.org/aek/design-title/storage"
+    }
+  ],
+  "exceptions": []
+}

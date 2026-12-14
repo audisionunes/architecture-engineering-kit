@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "scenario": "synthetic-title-single-package-v1",
+  "scope": {
+    "revision": "synthetic-design-alternative-v1",
+    "languages": [
+      "java",
+      "go"
+    ],
+    "context": "Standalone synthetic title registration; no external service."
+  },
+  "business_objectives": [
+    "Record a normalized title for a small local workflow."
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "statement": "Trim surrounding ASCII spaces, tabs, carriage returns and newlines; accept 1–40 printable ASCII characters.",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "id": "R2",
+      "statement": "Store and retrieve the normalized title by ID in memory.",
+      "evidence_ids": [
+        "E1"
+      ]
+    }
+  ],
+  "invariants": [
+    "Reject empty, non-printable or overlength titles; preserve accepted title text after trimming."
+  ],
+  "constraints": [
+    {
+      "id": "C1",
+      "statement": "Use local execution with no mandatory external service.",
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    {
+      "id": "C2",
+      "statement": "Support Java 17 and Go using approved dependencies.",
+      "evidence_ids": [
+        "E1"
+      ]
+    }
+  ],
+  "workload_assumptions": [
+    "Single-process synthetic workload; expected volume has not been supplied."
+  ],
+  "unknowns": [
+    "Production volume, persistence, concurrency and Unicode equivalence require stakeholder evidence."
+  ],
+  "comparison": {
+    "meaningful": true,
+    "rationale": "Both simple single-process alternatives can satisfy the supplied synthetic brief."
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "skills/architecture-design-workflow/examples/brief.md",
+      "fact": "Synthetic stakeholder brief states behavior and constraints."
+    }
+  ],
+  "characteristics": [
+    {
+      "id": "AC1",
+      "name": "testability",
+      "priority": "high",
+      "rationale": "The specified normalization and storage behavior should be verifiable.",
+      "conflicts": [
+        "Additional indirection can increase maintenance complexity."
+      ],
+      "acceptance": "Functional tests exercise normalization, invalid values and retrieval.",
+      "feasibility": "Locally testable with approved synthetic execution.",
+      "requirement_ids": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "AC2",
+      "name": "deployability",
+      "priority": "medium",
+      "rationale": "Local-only operation is an explicit constraint.",
+      "conflicts": [
+        "In-memory storage does not provide persistence."
+      ],
+      "acceptance": "The synthetic examples run without external services after approved dependency provisioning.",
+      "feasibility": "Verify in an isolated offline environment.",
+      "requirement_ids": [
+        "R2"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "ALT1",
+      "name": "Single process with two small packages",
+      "tradeoffs": "Simple local execution; no persistence or distributed scaling.",
+      "decision": "deferred"
+    },
+    {
+      "id": "ALT2",
+      "name": "Single package with all responsibilities",
+      "tradeoffs": "Less structure, but weaker separation of title validation and storage.",
+      "decision": "selected"
+    }
+  ],
+  "components": [
+    {
+      "id": "SINGLE",
+      "module": "title",
+      "responsibility": "Normalize and store titles in one small component.",
+      "data_ownership": "Owns the normalized title and in-memory mapping.",
+      "requirement_ids": [
+        "R1",
+        "R2"
+      ]
+    }
+  ],
+  "dependencies": [],
+  "contracts": [
+    {
+      "id": "INT1",
+      "statement": "Storage returns the saved title for an existing ID and reports absence otherwise.",
+      "component_ids": [
+        "SINGLE"
+      ],
+      "requirement_ids": [
+        "R2"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "ADR-0001",
+      "status": "proposed",
+      "alternatives": [
+        "ALT1",
+        "ALT2"
+      ],
+      "requirement_ids": [
+        "R1",
+        "R2"
+      ],
+      "rationale": "One small component fits the local scenario; revisit boundaries if responsibility changes.",
+      "keep_defer": "Keep the simpler option for this scenario; defer package separation until it is justified."
+    }
+  ],
+  "claims": [
+    {
+      "statement": "A single component is a proposed fit for this synthetic brief.",
+      "kind": "hypothesis",
+      "evidence_ids": [
+        "E1"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "RISK1",
+      "statement": "In-memory storage loses data at process exit.",
+      "mitigation": "Do not treat the synthetic scaffold as a persistence solution."
+    }
+  ],
+  "verification": [
+    {
+      "id": "V1",
+      "kind": "functional",
+      "method": "Run the synthetic Java or Go title and storage tests after approval.",
+      "prerequisites": "Approved isolated execution and provisioned language tools."
+    },
+    {
+      "id": "V2",
+      "kind": "architecture",
+      "method": "Run existing ArchUnit or schema-2 Go policy checks.",
+      "prerequisites": "Approved tools and independently reviewed policy."
+    }
+  ],
+  "approval": {
+    "status": "proposed",
+    "reference": "No generation approval recorded."
+  }
+}

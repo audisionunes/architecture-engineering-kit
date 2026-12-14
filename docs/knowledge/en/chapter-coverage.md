@@ -9,11 +9,11 @@ Richards and Ford, *Fundamentals of Software Architecture*, second edition, O’
 | 1. Introduction — Laws of Software Architecture | trade-offs and context | #8 | Design, Assess, Transform, Govern | existing | decision fixtures |
 | 2. Architectural Thinking — Analyzing Trade-Offs | compare options | #8 | Design, Assess | existing | decision fixtures |
 | 3. Modularity — Measuring Modularity | coupling and cohesion | #36, #18 | Assess, Transform | partial | synthetic package graph fixtures |
-| 4. Architectural Characteristics Defined — Architectural Characteristics and System Design | define quality goals | #41 | Design, Assess | planned | requirements scenarios |
-| 5. Identifying Architectural Characteristics — Extracting Architectural Characteristics from Domain Concerns | prioritize quality goals | #41 | Design | planned | requirements scenarios |
+| 4. Architectural Characteristics Defined — Architectural Characteristics and System Design | define quality goals | #41 | Design, Assess | initial guidance | requirements scenarios |
+| 5. Identifying Architectural Characteristics — Extracting Architectural Characteristics from Domain Concerns | prioritize quality goals | #41 | Design | initial guidance | requirements scenarios |
 | 6. Measuring and Governing Architecture Characteristics — Governance and Fitness Functions | enforce measurable constraints | #39, #16 | Assess, Govern | implemented synthetic fitness and gates | [Go producer and Java reference checks](../../../harnesses/architecture-fitness/README.md) |
 | 7. The Scope of Architectural Characteristics — Architectural Quanta and Granularity | identify deployment and coupling boundaries | #20, #41 | Design, Assess | gap | synthetic topology cases |
-| 8. Component-Based Thinking — Creating a Logical Architecture | assign responsibilities | #41 | Design, Transform | planned | synthetic component cases |
+| 8. Component-Based Thinking — Creating a Logical Architecture | assign responsibilities | #41 | Design, Transform | initial guidance | synthetic component cases |
 | 9. Foundations — Architecture Partitioning | compare partitioning and communication | #41 | Design | planned | style comparison cases |
 | 10. Layered Architecture Style — Topology | select layering | #41 | Design, Transform | gap | trade-off scenarios |
 | 11. The Modular Monolith Architecture Style — Topology | select module boundaries | #41, #36 | Design, Transform | gap | trade-off scenarios |
@@ -43,3 +43,5 @@ Modularity Analysis (#36) applies chapter 3 as a review guide. Its synthetic sco
 Design Smell Analysis (#37) uses chapter 3 modularity concepts. Its smell taxonomy and evaluation are AEK heuristics; model effectiveness is unmeasured.
 
 Architectural Refactoring (#38) applies modularity, component and fitness-function concepts to proposed plans. Its approval and rollback workflow is an AEK engineering choice, with model effectiveness unmeasured.
+
+The [design workflow](../../../skills/architecture-design-workflow/README.md) integrates initial characteristics and component guidance; synthetic structural tests do not demonstrate model effectiveness.

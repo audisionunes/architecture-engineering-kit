@@ -9,11 +9,11 @@ Mark Richards e Neal Ford, *Fundamentals of Software Architecture*, segunda edi�
 | 1. Introduction — Laws of Software Architecture | contrapartidas e contexto | #8 | Design, Assess, Transform, Govern | existente | decision fixtures |
 | 2. Architectural Thinking — Analyzing Trade-Offs | comparar opções | #8 | Design, Assess | existente | decision fixtures |
 | 3. Modularity — Measuring Modularity | acoplamento e coesão | #36, #18 | Assess, Transform | parcial | fixtures sintéticas de grafos de pacotes |
-| 4. Architectural Characteristics Defined — Architectural Characteristics and System Design | definir objetivos de qualidade | #41 | Design, Assess | planejado | requirements scenarios |
-| 5. Identifying Architectural Characteristics — Extracting Architectural Characteristics from Domain Concerns | priorizar objetivos de qualidade | #41 | Design | planejado | requirements scenarios |
+| 4. Architectural Characteristics Defined — Architectural Characteristics and System Design | definir objetivos de qualidade | #41 | Design, Assess | orientação inicial | requirements scenarios |
+| 5. Identifying Architectural Characteristics — Extracting Architectural Characteristics from Domain Concerns | priorizar objetivos de qualidade | #41 | Design | orientação inicial | requirements scenarios |
 | 6. Measuring and Governing Architecture Characteristics — Governance and Fitness Functions | verificar restrições | #39, #16 | Assess, Govern | fitness e gates sintéticos implementados | [checks Go e referência Java](../../../harnesses/architecture-fitness/README.pt-BR.md) |
 | 7. The Scope of Architectural Characteristics — Architectural Quanta and Granularity | identificar fronteiras de implantação | #20, #41 | Design, Assess | lacuna | synthetic topology cases |
-| 8. Component-Based Thinking — Creating a Logical Architecture | atribuir responsabilidades | #41 | Design, Transform | planejado | synthetic component cases |
+| 8. Component-Based Thinking — Creating a Logical Architecture | atribuir responsabilidades | #41 | Design, Transform | orientação inicial | synthetic component cases |
 | 9. Foundations — Architecture Partitioning | comparar particionamento | #41 | Design | planejado | style comparison cases |
 | 10. Layered Architecture Style — Topology | avaliar camadas | #41 | Design, Transform | lacuna | trade-off scenarios |
 | 11. The Modular Monolith Architecture Style — Topology | avaliar fronteiras de módulos | #41, #36 | Design, Transform | lacuna | trade-off scenarios |
@@ -43,3 +43,5 @@ A análise de modularidade (#36) aplica o capítulo 3 como guia de revisão. Seu
 A análise de problemas de design (#37) usa conceitos de modularidade do capítulo 3. Sua taxonomia e avaliação são heurísticas do AEK; a eficácia de modelos não foi medida.
 
 A refatoração arquitetural (#38) aplica conceitos de modularidade, componentes e fitness a planos propostos. O fluxo de aprovação e rollback é escolha do AEK, sem eficácia de modelo medida.
+
+O [fluxo de design](../../../skills/architecture-design-workflow/README.pt-BR.md) integra orientações iniciais sobre características e componentes; testes sintéticos de estrutura não demonstram eficácia de modelos.

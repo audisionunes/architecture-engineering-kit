@@ -1,6 +1,7 @@
 """Verify actual synthetic classfile major and minor versions."""
 import argparse
 import os
+import shlex
 from pathlib import Path
 import struct
 import sys
@@ -22,10 +23,25 @@ def check_classes(root, release, names):
         print(f"classfile {path}: major={major}, minor={minor}, release={release}", file=sys.stderr)
 
 
-def check_if_requested(root, names):
+def compatibility_release():
     value = os.environ.get("AEK_JAVA_RELEASE")
-    if value is not None:
-        check_classes(root, int(value), names)
+    tokens = shlex.split(os.environ.get("MAVEN_ARGS", ""))
+    releases = [token.split("=", 1)[1] for token in tokens if token.startswith("-Dmaven.compiler.release=")]
+    if (any("maven.compiler.release" in token and not token.startswith("-Dmaven.compiler.release=") for token in tokens)
+            or any("maven.compiler.release" in os.environ.get(key, "")
+                   for key in ("MAVEN_OPTS", "JAVA_TOOL_OPTIONS", "JDK_JAVA_OPTIONS", "_JAVA_OPTIONS"))):
+        raise ValueError("set the compiler release exactly once in MAVEN_ARGS")
+    if value is None and not releases:
+        return None
+    if value not in ("17", "21", "25") or len(releases) != 1 or releases[0] != value:
+        raise ValueError("AEK_JAVA_RELEASE and MAVEN_ARGS compiler release must match")
+    return int(value)
+
+
+def check_if_requested(root, names):
+    release = compatibility_release()
+    if release is not None:
+        check_classes(root, release, names)
 
 
 def main():

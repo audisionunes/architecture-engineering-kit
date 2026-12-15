@@ -10,6 +10,7 @@ from test_fitness import CONFIG, DATE, ROOT, baseline, make_snapshot
 
 sys.path.insert(0, str(ROOT / "harnesses/architecture-gates"))
 from verify_java_probe import expected_failure
+from verify_classfiles import check_if_requested, compatibility_release
 
 
 def maven(*args):
@@ -25,8 +26,17 @@ def evidence(revision, status, output):
 
 
 def main():
-    good = maven("test")
-    bad = maven("-Dtest=BoundaryViolationProbe", "test")
+    try:
+        compatibility_release()
+        good = maven("clean", "test")
+        check_if_requested(ROOT / "harnesses/java-architecture/target/test-classes", [
+            "org/aek/harness/ArchitectureRulesTest.class", "org/aek/fixture/good/domain/Order.class"])
+        bad = maven("-Dtest=BoundaryViolationProbe", "clean", "test")
+        check_if_requested(ROOT / "harnesses/java-architecture/target/test-classes", [
+            "org/aek/harness/BoundaryViolationProbe.class", "org/aek/fixture/boundary/domain/DomainService.class"])
+    except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+        print(f"Java fitness compatibility check failed: {error}", file=sys.stderr)
+        return 1
     if (good.returncode != 0 or "BUILD SUCCESS" not in good.stdout
             or "Tests run: 3, Failures: 0, Errors: 0" not in good.stdout
             or not expected_failure(bad.returncode, bad.stdout + bad.stderr)):

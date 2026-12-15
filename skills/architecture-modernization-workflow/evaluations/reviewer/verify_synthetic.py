@@ -13,7 +13,7 @@ import tempfile
 HERE = Path(__file__).resolve().parents[2]
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "harnesses/java-architecture"))
-from verify_classfiles import check_if_requested
+from verify_classfiles import check_if_requested, compatibility_release
 SOURCES = {
     "go": ("go.mod", "policy.json", "ratchets.json", "domain/quote.go", "domain/quote_test.go",
            "audit/receipt.go", "storage/memory.go"),
@@ -99,6 +99,7 @@ def metric(metrics, package):
 
 
 def java_demo(root, work):
+    compatibility_release()
     java = "java.exe" if sys.platform == "win32" else "java"
     maven = "mvn.cmd" if sys.platform == "win32" else "mvn"
     runtime = run([java, "-version"]).splitlines()[0]

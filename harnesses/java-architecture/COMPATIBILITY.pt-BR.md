@@ -46,7 +46,13 @@ python3 skills/architecture-modernization-workflow/evaluations/reviewer/verify_s
 
 Para os demais casos, use `17` ou `21` com o JDK correspondente. `MAVEN_ARGS`
 fornece o release às chamadas Maven aninhadas; `AEK_JAVA_RELEASE` habilita a
-verificação de bytecode nas demonstrações temporárias. Maven grava resultados
+verificação de bytecode nas demonstrações temporárias. As demonstrações, o probe
+e a integração de fitness rejeitam o par ausente, duplicado ou divergente antes
+de executar o Maven. Defina o release exatamente uma vez em `MAVEN_ARGS`, sem
+usar variáveis de opções da JVM. Sem nenhuma das duas configurações, a execução
+normal mantém Java 17 como padrão do POM. Nas execuções explícitas, os
+cabeçalhos do probe e de fitness também são verificados após compilação limpa.
+Maven grava resultados
 e pode baixar dependências do repositório configurado; após provisionamento
 aprovado, acrescente `-o` a `MAVEN_ARGS` para execução offline. Não execute
 builds de alvos não confiáveis sem autorização e isolamento aprovado. Fora da

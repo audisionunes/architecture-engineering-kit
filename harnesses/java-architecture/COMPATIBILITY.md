@@ -46,6 +46,11 @@ python3 skills/architecture-modernization-workflow/evaluations/reviewer/verify_s
 Use matching `17` or `21` values and JDKs for the other matrix entries. The
 `MAVEN_ARGS` variable supplies the release to every nested Maven invocation;
 `AEK_JAVA_RELEASE` enables classfile checks in the temporary demonstrations.
+The Java demonstration, probe and fitness scripts reject a missing, duplicate
+or mismatched pair before running Maven. Set the compiler release exactly once
+in `MAVEN_ARGS`, not JVM option variables. With neither setting, ordinary Maven
+execution keeps the POM's Java 17 default. Explicit compatibility runs also
+check probe and fitness classfile headers after clean compilation.
 Maven writes build outputs and may download dependencies from the configured
 repository; after approved provisioning add `-o` to `MAVEN_ARGS` for offline
 execution. Never run an untrusted target build without authorization and

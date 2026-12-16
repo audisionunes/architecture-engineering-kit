@@ -2,7 +2,7 @@
 
 [Português (Brasil)](README.pt-BR.md)
 
-Modes: Govern, Assess. This synthetic Java 17 project demonstrates project-specific ArchUnit checks. It complements an adopter's existing tests, CI or agent harness. The host remains responsible for specifications, orchestration, runtime permissions and security. Compatibility with a particular host depends on its extension points and has not been validated.
+Modes: Govern, Assess. This synthetic project defaults to Java 17 and demonstrates project-specific ArchUnit checks. See the [Java 17/21/25 compatibility matrix](COMPATIBILITY.md). It complements an adopter's existing tests, CI or agent harness. The host remains responsible for specifications, orchestration, runtime permissions and security. Compatibility with a particular host depends on its extension points and has not been validated.
 
 ## Run
 

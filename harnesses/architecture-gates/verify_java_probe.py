@@ -4,6 +4,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "harnesses/java-architecture"))
+from verify_classfiles import check_if_requested, compatibility_release
 
 
 def expected_failure(code, output):
@@ -17,14 +19,21 @@ def expected_failure(code, output):
 
 def main():
     try:
+        compatibility_release()
         result = subprocess.run(
             ["mvn.cmd" if sys.platform == "win32" else "mvn", "-B", "-ntp", "-f", str(ROOT / "harnesses/java-architecture/pom.xml"),
-             "-Dtest=BoundaryViolationProbe", "test"],
+             "-Dtest=BoundaryViolationProbe", "clean", "test"],
             text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180,
             check=False,
         )
-    except (OSError, subprocess.TimeoutExpired) as error:
+    except (OSError, ValueError, subprocess.TimeoutExpired) as error:
         print(f"Java probe could not run: {error}", file=sys.stderr)
+        return 1
+    try:
+        check_if_requested(ROOT / "harnesses/java-architecture/target/test-classes", [
+            "org/aek/harness/BoundaryViolationProbe.class", "org/aek/fixture/boundary/domain/DomainService.class"])
+    except (OSError, ValueError) as error:
+        print(f"Java probe classfile check failed: {error}", file=sys.stderr)
         return 1
     if not expected_failure(result.returncode, result.stdout):
         print(result.stdout, file=sys.stderr)

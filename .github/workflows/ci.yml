@@ -57,46 +57,60 @@ jobs:
         run: python3 -m unittest discover -s skills/architecture-modernization-workflow/evaluations -p 'test_*.py'
       - name: Verify skill evaluation harness
         run: python3 -m unittest discover -s harnesses/skill-evaluation -p 'test_*.py'
+      - name: Verify Java classfile version checks
+        run: python3 -m unittest discover -s harnesses/java-architecture -p 'test_*.py'
   java-architecture:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [17, 21, 25]
+    env:
+      AEK_JAVA_RELEASE: ${{ matrix.java }}
+      MAVEN_ARGS: -Dmaven.compiler.release=${{ matrix.java }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Select runner-provisioned JDK and record versions
+        run: |
+          set -eu
+          jdk_var="JAVA_HOME_${AEK_JAVA_RELEASE}_X64"
+          jdk_home="${!jdk_var}"
+          test -x "$jdk_home/bin/javac"
+          echo "JAVA_HOME=$jdk_home" >> "$GITHUB_ENV"
+          echo "$jdk_home/bin" >> "$GITHUB_PATH"
+          "$jdk_home/bin/javac" -version | grep -E "^javac ${AEK_JAVA_RELEASE}([. ]|$)"
+          "$jdk_home/bin/java" -version
+          echo "Maven compiler release: $AEK_JAVA_RELEASE"
+      - name: Verify stable language examples and analyzer boundaries
+        run: |
+          mvn -version
+          cat harnesses/java-architecture/pom.xml reference-applications/java/pom.xml skills/architecture-design-workflow/templates/java/pom.xml
+          python3 harnesses/java-architecture/verify_language_compatibility.py --release "$AEK_JAVA_RELEASE"
       - name: Verify Java architecture fixtures
         run: |
-          export JAVA_HOME="$JAVA_HOME_17_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
-          java -version
           mvn -B -ntp -f harnesses/java-architecture/pom.xml clean test
+          python3 harnesses/java-architecture/verify_classfiles.py --release "$AEK_JAVA_RELEASE" --root harnesses/java-architecture/target/test-classes org/aek/harness/ArchitectureRulesTest.class org/aek/fixture/good/domain/Order.class org/aek/fixture/boundary/domain/DomainService.class org/aek/fixture/cycle/alpha/Alpha.class
 
       - name: Verify Java violation blocks the gate
         run: |
-          export JAVA_HOME="$JAVA_HOME_17_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
           python3 harnesses/architecture-gates/verify_java_probe.py
 
       - name: Verify Java fitness evidence integration
         run: |
-          export JAVA_HOME="$JAVA_HOME_17_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
           python3 harnesses/architecture-fitness/verify_java_integration.py
 
       - name: Verify Java reference application
         run: |
-          export JAVA_HOME="$JAVA_HOME_17_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
           mvn -B -ntp -f reference-applications/java/pom.xml clean test
+          python3 harnesses/java-architecture/verify_classfiles.py --release "$AEK_JAVA_RELEASE" --root reference-applications/java/target classes/org/aek/reference/domain/QuoteService.class test-classes/org/aek/reference/ArchitectureEvidenceTest.class test-classes/org/aek/reference/QuoteServiceTest.class
       - name: Verify synthetic Java design scaffold
         run: |
-          export JAVA_HOME="$JAVA_HOME_17_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
           python3 skills/architecture-design-workflow/evaluations/verify_scaffolds.py --language java
       - name: Verify synthetic Java modernization
         run: |
-          export JAVA_HOME="$JAVA_HOME_17_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
           python3 skills/architecture-modernization-workflow/evaluations/reviewer/verify_synthetic.py --language java --approve-synthetic
   go-reference:
     runs-on: ubuntu-latest
